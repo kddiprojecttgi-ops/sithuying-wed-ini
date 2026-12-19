@@ -83,7 +83,7 @@ export const DetailsSection: React.FC<DetailsSectionProps> = ({ language }) => {
 
           {/* Parents Names Symmetry */}
           <div className="mt-10 grid grid-cols-1 gap-8 border-y border-white/55 py-8 sm:grid-cols-2 sm:gap-12">
-            {*/ <div className="text-center">
+            {/* <div className="text-center">
               <p
                 className={`text-[17px] font-medium text-[#3E5942] ${
                   language === 'en' ? 'tracking-[0.16em] uppercase' : ''

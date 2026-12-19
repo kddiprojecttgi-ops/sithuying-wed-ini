@@ -23,6 +23,7 @@ export default function App() {
       return false;
     }
   });
+  const [envelopeReplay, setEnvelopeReplay] = useState(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -30,6 +31,7 @@ export default function App() {
 
   const musicRef = useRef<WeddingMusicEngine | null>(null);
   const userPausedRef = useRef(false);
+  const replayScrollTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -78,6 +80,9 @@ export default function App() {
 
     return () => {
       cleanupUnlock();
+      if (replayScrollTimerRef.current !== null) {
+        window.clearTimeout(replayScrollTimerRef.current);
+      }
       engine.destroy();
       musicRef.current = null;
     };
@@ -118,6 +123,7 @@ export default function App() {
 
   const handleOpenComplete = () => {
     setEnvelopeOpened(true);
+    setEnvelopeReplay(false);
     try {
       sessionStorage.setItem(ENVELOPE_SESSION_KEY, '1');
     } catch {
@@ -126,12 +132,23 @@ export default function App() {
   };
 
   const handleReplayEnvelope = () => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (replayScrollTimerRef.current !== null) {
+      window.clearTimeout(replayScrollTimerRef.current);
+    }
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setEnvelopeReplay(true);
     setEnvelopeOpened(false);
     try {
       sessionStorage.removeItem(ENVELOPE_SESSION_KEY);
     } catch {
       // Ignore storage failures
+    }
+    if (prefersReducedMotion) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } else {
+      replayScrollTimerRef.current = window.setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }, 500);
     }
   };
 
@@ -153,7 +170,9 @@ export default function App() {
       <AnimatePresence>
         {!envelopeOpened && (
           <EnvelopeOpening
+            key={envelopeReplay ? 'envelope-replay' : 'envelope-initial'}
             language={language}
+            startClosing={envelopeReplay}
             onOpenComplete={handleOpenComplete}
             onStartMusic={startMusic}
           />

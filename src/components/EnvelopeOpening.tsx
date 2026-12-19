@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { weddingConfig, type Language } from '../weddingConfig';
@@ -7,9 +7,12 @@ import { FloralCornerTopLeft, FloralDivider, WaxSealEmblem } from './BotanicalDe
 
 interface EnvelopeOpeningProps {
   language: Language;
+  startClosing?: boolean;
   onOpenComplete: () => void;
   onStartMusic: () => void;
 }
+
+type EnvelopePhase = 'idle' | 'opening' | 'closing';
 
 interface RosePetalSpec {
   id: number;
@@ -53,15 +56,51 @@ const ROSE_PETAL_BURST: RosePetalSpec[] = [
 
 export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
   language,
+  startClosing = false,
   onOpenComplete,
   onStartMusic,
 }) => {
-  const [isOpening, setIsOpening] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const shouldPlayClosing = startClosing && !prefersReducedMotion;
+  const [phase, setPhase] = useState<EnvelopePhase>(shouldPlayClosing ? 'closing' : 'idle');
+  const [flapOnTop, setFlapOnTop] = useState<boolean>(!shouldPlayClosing);
+  const timerRef = useRef<number | null>(null);
+  const flapTimerRef = useRef<number | null>(null);
   const t = uiStrings[language];
 
+  const isOpening = phase === 'opening';
+  const isClosing = phase === 'closing';
+
+  const clearTimers = () => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    if (flapTimerRef.current !== null) {
+      window.clearTimeout(flapTimerRef.current);
+      flapTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    if (!shouldPlayClosing) return;
+    // Keep the open flap strictly behind the card until after the card tucks inside
+    // and the closing flap passes vertical (~90deg).
+    flapTimerRef.current = window.setTimeout(() => {
+      setFlapOnTop(true);
+    }, 1950);
+    timerRef.current = window.setTimeout(() => {
+      setPhase('idle');
+    }, 3000);
+    return clearTimers;
+  }, [shouldPlayClosing]);
+
+  useEffect(() => {
+    return clearTimers;
+  }, []);
+
   const handleOpen = () => {
-    if (isOpening) return;
+    if (phase !== 'idle') return;
     onStartMusic();
 
     if (prefersReducedMotion) {
@@ -69,17 +108,27 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
       return;
     }
 
-    setIsOpening(true);
-    window.setTimeout(() => {
+    clearTimers();
+    setPhase('opening');
+    flapTimerRef.current = window.setTimeout(() => {
+      setFlapOnTop(false);
+    }, 300);
+    timerRef.current = window.setTimeout(() => {
       onOpenComplete();
     }, 3500);
   };
 
   return (
     <motion.div
-      initial={{ opacity: 1 }}
+      initial={shouldPlayClosing ? { opacity: 0, scale: 1.03 } : { opacity: 1, scale: 1 }}
       animate={isOpening ? { opacity: 0, scale: 1.03 } : { opacity: 1, scale: 1 }}
-      transition={{ duration: 0.85, delay: isOpening ? 2.65 : 0, ease: [0.16, 1, 0.3, 1] }}
+      transition={
+        isOpening
+          ? { duration: 0.85, delay: 2.65, ease: [0.16, 1, 0.3, 1] }
+          : isClosing
+            ? { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+            : { duration: 0 }
+      }
       className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden glass-ambient-bg px-4 py-6"
       role="dialog"
       aria-modal="true"
@@ -157,17 +206,66 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
         </div>
 
         <div className="relative z-10 mx-auto aspect-[4/3] w-full rounded-2xl border border-white/70 bg-white/25 backdrop-blur-2xl shadow-[0_28px_70px_-18px_rgba(62,38,30,0.28),inset_0_1px_0_rgba(255,255,255,0.9),inset_0_-1px_0_rgba(255,255,255,0.3)]">
-          {/* Inner Frosted Invitation Card */}
+          {/* Animated Frosted Glass Top Flap (non-transformed wrapper enforces strict z-index above/below card) */}
+          <div
+            aria-hidden="true"
+            style={{ perspective: '1200px' }}
+            className={`pointer-events-none absolute inset-x-0 top-0 h-[58%] ${
+              flapOnTop ? 'z-[25]' : 'z-[5]'
+            }`}
+          >
+            <motion.div
+              initial={shouldPlayClosing ? { rotateX: 165 } : { rotateX: 0 }}
+              animate={isOpening ? { rotateX: 165 } : { rotateX: 0 }}
+              transition={
+                isOpening
+                  ? { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
+                  : isClosing
+                    ? { duration: 0.8, delay: 1.6, ease: [0.22, 1, 0.36, 1] }
+                    : { duration: 0 }
+              }
+              style={{ transformOrigin: 'top center' }}
+              className="h-full w-full overflow-hidden rounded-t-2xl"
+            >
+              <svg viewBox="0 0 400 175" preserveAspectRatio="none" className="h-full w-full drop-shadow-sm">
+                <defs>
+                  <linearGradient id="glass-flap-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.92" />
+                    <stop offset="55%" stopColor="#FCF6F1" stopOpacity="0.82" />
+                    <stop offset="100%" stopColor="#F0E4DC" stopOpacity="0.76" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 0.8,14 Q 0.8,0.8 14,0.8 L 386,0.8 Q 399.2,0.8 399.2,14 L 208,167 Q 200,174 192,167 Z"
+                  fill="url(#glass-flap-grad)"
+                  stroke="#FFFFFF"
+                  strokeOpacity="0.95"
+                  strokeWidth="1.3"
+                />
+              </svg>
+            </motion.div>
+          </div>
+
+          {/* Inner Frosted Invitation Card (sits strictly above the open flap z-[5] and behind the pocket z-[15]) */}
           <motion.div
-            initial={{ y: 12, opacity: 0 }}
+            initial={shouldPlayClosing ? { y: -112, opacity: 1 } : { y: 12, opacity: 0 }}
             animate={
               isOpening
                 ? { y: -112, opacity: 1 }
                 : { y: 12, opacity: 0 }
             }
-            transition={{ duration: 1.35, delay: isOpening ? 0.55 : 0, ease: [0.16, 1, 0.3, 1] }}
-            aria-hidden={!isOpening}
-            className="pointer-events-none absolute inset-x-4 top-3 bottom-3 z-10 flex flex-col items-center justify-center rounded-xl glass-surface-strong px-5 py-6 text-center"
+            transition={
+              isOpening
+                ? { duration: 1.35, delay: 0.55, ease: [0.16, 1, 0.3, 1] }
+                : isClosing
+                  ? {
+                      y: { duration: 1.2, delay: 0.4, ease: [0.4, 0, 0.2, 1] },
+                      opacity: { duration: 0.32, delay: 1.28, ease: 'easeIn' },
+                    }
+                  : { duration: 0 }
+            }
+            aria-hidden={!isOpening && !isClosing}
+            className="pointer-events-none absolute inset-x-4 top-3 bottom-3 z-[12] flex flex-col items-center justify-center rounded-xl glass-surface-strong px-5 py-6 text-center"
           >
             <p
               className={`text-[16px] font-medium text-[#7A5622] ${
@@ -247,57 +345,30 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
             </svg>
           </div>
 
-          {/* Animated Frosted Glass Top Flap */}
-          <motion.div
-            initial={{ rotateX: 0, zIndex: 25 }}
-            animate={
-              isOpening
-                ? { rotateX: 165, zIndex: 5 }
-                : { rotateX: 0, zIndex: 25 }
-            }
-            transition={{
-              rotateX: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
-              zIndex: { delay: isOpening ? 0.3 : 0, duration: 0 },
-            }}
-            style={{
-              transformOrigin: 'top center',
-              transformPerspective: 1200,
-            }}
-            className="pointer-events-none absolute inset-x-0 top-0 h-[58%] overflow-hidden rounded-t-2xl"
-          >
-            <svg viewBox="0 0 400 175" preserveAspectRatio="none" className="h-full w-full drop-shadow-sm">
-              <defs>
-                <linearGradient id="glass-flap-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.92" />
-                  <stop offset="55%" stopColor="#FCF6F1" stopOpacity="0.82" />
-                  <stop offset="100%" stopColor="#F0E4DC" stopOpacity="0.76" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M 0.8,14 Q 0.8,0.8 14,0.8 L 386,0.8 Q 399.2,0.8 399.2,14 L 208,167 Q 200,174 192,167 Z"
-                fill="url(#glass-flap-grad)"
-                stroke="#FFFFFF"
-                strokeOpacity="0.95"
-                strokeWidth="1.3"
-              />
-            </svg>
-          </motion.div>
-
           {/* Wax Seal Button on Flap Tip */}
           <motion.button
             type="button"
             onClick={handleOpen}
+            disabled={phase !== 'idle'}
             aria-label={t.envelope.openButton}
-            initial={{ scale: 1, opacity: 1 }}
+            initial={
+              shouldPlayClosing
+                ? { scale: 1.2, opacity: 0, y: -14 }
+                : { scale: 1, opacity: 1, y: 0 }
+            }
             animate={
               isOpening
                 ? { scale: 1.18, opacity: 0, y: -16 }
                 : { scale: 1, opacity: 1, y: 0 }
             }
-            whileHover={{ scale: 1.06 }}
-            whileTap={{ scale: 0.96 }}
-            transition={{ duration: 0.4 }}
-            className="absolute left-1/2 top-[53%] z-30 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full focus-visible:ring-2 focus-visible:ring-[#7A5622]"
+            whileHover={phase === 'idle' ? { scale: 1.06 } : undefined}
+            whileTap={phase === 'idle' ? { scale: 0.96 } : undefined}
+            transition={
+              isClosing
+                ? { duration: 0.5, delay: 2.25, ease: [0.16, 1, 0.3, 1] }
+                : { duration: 0.4 }
+            }
+            className="absolute left-1/2 top-[53%] z-30 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full focus-visible:ring-2 focus-visible:ring-[#7A5622] disabled:pointer-events-none"
           >
             <WaxSealEmblem
               initials={weddingConfig.couple.initials}
@@ -307,11 +378,20 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
         </div>
 
         {/* Open Invitation Frosted Glass Button Below Envelope */}
-        <div className="mt-8 flex flex-col items-center text-center">
+        <motion.div
+          initial={shouldPlayClosing ? { opacity: 0, y: 12 } : { opacity: 1, y: 0 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            isClosing
+              ? { duration: 0.5, delay: 2.45, ease: [0.16, 1, 0.3, 1] }
+              : { duration: 0 }
+          }
+          className="mt-8 flex flex-col items-center text-center"
+        >
           <button
             type="button"
             onClick={handleOpen}
-            disabled={isOpening}
+            disabled={phase !== 'idle'}
             className={`glass-button-primary inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-xl px-8 py-3 text-sm font-medium active:scale-[0.98] disabled:opacity-70 whitespace-nowrap cursor-pointer ${
               language === 'en' ? 'tracking-wide' : ''
             }`}
@@ -319,7 +399,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
             <Sparkles className="h-4 w-4 text-[#E6CFA0]" aria-hidden="true" />
             <span>{t.envelope.openButton}</span>
           </button>
-        </div>
+        </motion.div>
       </div>
     </motion.div>
   );

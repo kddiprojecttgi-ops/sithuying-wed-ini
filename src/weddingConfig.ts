@@ -22,12 +22,6 @@ export interface WeddingConfig {
   /** Default website language ('en' for English, 'my' for Myanmar) */
   defaultLanguage: Language;
 
-  /**
-   * Public URL of the deployed wedding invitation (used for Share & QR Code).
-   * Leave empty ('') to automatically use the current browser URL.
-   */
-  publicUrl: string;
-
   couple: {
     brideName: BilingualText;
     groomName: BilingualText;
@@ -110,7 +104,6 @@ export interface WeddingConfig {
  */
 export const weddingConfig: WeddingConfig = {
   defaultLanguage: 'my',
-  publicUrl: '',
 
   couple: {
     brideName: weddingContentStrings.couple.brideName,

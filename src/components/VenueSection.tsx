@@ -55,7 +55,6 @@ export const VenueSection: React.FC<VenueSectionProps> = ({ language }) => {
                   <img
                     src={weddingConfig.venue.photo}
                     alt={weddingConfig.venue.name[language]}
-                    loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setVenueImgError(true)}
@@ -116,7 +115,6 @@ export const VenueSection: React.FC<VenueSectionProps> = ({ language }) => {
               <iframe
                 title={weddingConfig.venue.name[language]}
                 src={embedUrl}
-                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-full w-full min-h-[320px] border-0 lg:min-h-[420px]"
                 allowFullScreen

@@ -40,7 +40,6 @@ export const ClosingSection: React.FC<ClosingSectionProps> = ({
                 <img
                   src={weddingConfig.couple.closingPhoto}
                   alt={`${weddingConfig.couple.brideName[language]} & ${weddingConfig.couple.groomName[language]}`}
-                  loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}

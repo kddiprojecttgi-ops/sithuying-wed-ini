@@ -109,7 +109,6 @@ export const StoryGallerySection: React.FC<StoryGallerySectionProps> = ({ langua
                           <img
                             src={milestone.image}
                             alt={milestone.imageAlt[language]}
-                            loading="lazy"
                             decoding="async"
                             referrerPolicy="no-referrer"
                             onError={() => markError(milestone.id)}
@@ -176,7 +175,6 @@ export const StoryGallerySection: React.FC<StoryGallerySectionProps> = ({ langua
                     <img
                       src={photo.src}
                       alt={photo.alt[language]}
-                      loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() => markError(photo.id)}

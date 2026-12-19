@@ -1,30 +1,15 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { weddingConfig, type Language } from './weddingConfig';
 import { WeddingMusicEngine } from './services/musicEngine';
 import { EnvelopeOpening } from './components/EnvelopeOpening';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { DetailsSection } from './components/DetailsSection';
+import { VenueSection } from './components/VenueSection';
+import { StoryGallerySection } from './components/StoryGallerySection';
+import { ClosingSection } from './components/ClosingSection';
 import { FloatingControls } from './components/FloatingControls';
-
-const DetailsSection = lazy(() =>
-  import('./components/DetailsSection').then((m) => ({ default: m.DetailsSection }))
-);
-const VenueSection = lazy(() =>
-  import('./components/VenueSection').then((m) => ({ default: m.VenueSection }))
-);
-const StoryGallerySection = lazy(() =>
-  import('./components/StoryGallerySection').then((m) => ({ default: m.StoryGallerySection }))
-);
-const RsvpWishesSection = lazy(() =>
-  import('./components/RsvpWishesSection').then((m) => ({ default: m.RsvpWishesSection }))
-);
-const ShareQrSection = lazy(() =>
-  import('./components/ShareQrSection').then((m) => ({ default: m.ShareQrSection }))
-);
-const ClosingSection = lazy(() =>
-  import('./components/ClosingSection').then((m) => ({ default: m.ClosingSection }))
-);
 
 const ENVELOPE_SESSION_KEY = 'wedding_envelope_opened_v1';
 
@@ -175,39 +160,31 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {envelopeOpened && (
-        <>
-          <Navbar language={language} />
+      <div aria-hidden={!envelopeOpened} className={envelopeOpened ? '' : 'pointer-events-none select-none'}>
+        <Navbar language={language} />
 
-          <main className="relative z-10">
-            <HeroSection language={language} />
-            <Suspense fallback={null}>
-              <DetailsSection language={language} />
-              <VenueSection language={language} />
-              <StoryGallerySection language={language} />
-              <RsvpWishesSection language={language} />
-              <ShareQrSection language={language} />
-            </Suspense>
-          </main>
+        <main className="relative z-10">
+          <HeroSection language={language} />
+          <DetailsSection language={language} />
+          <VenueSection language={language} />
+          <StoryGallerySection language={language} />
+        </main>
 
-          <Suspense fallback={null}>
-            <ClosingSection
-              language={language}
-              onReplayEnvelope={handleReplayEnvelope}
-            />
-          </Suspense>
+        <ClosingSection
+          language={language}
+          onReplayEnvelope={handleReplayEnvelope}
+        />
 
-          <FloatingControls
-            language={language}
-            isPlaying={isPlaying}
-            isMuted={isMuted}
-            volume={volume}
-            onTogglePlay={handleTogglePlay}
-            onToggleMute={handleToggleMute}
-            onChangeVolume={handleChangeVolume}
-          />
-        </>
-      )}
+        <FloatingControls
+          language={language}
+          isPlaying={isPlaying}
+          isMuted={isMuted}
+          volume={volume}
+          onTogglePlay={handleTogglePlay}
+          onToggleMute={handleToggleMute}
+          onChangeVolume={handleChangeVolume}
+        />
+      </div>
     </div>
   );
 }

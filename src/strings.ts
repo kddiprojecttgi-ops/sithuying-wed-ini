@@ -58,31 +58,6 @@ export interface UiStrings {
     prevPhoto: string;
     nextPhoto: string;
   };
-  wishes: {
-    sectionKicker: string;
-    sectionTitle: string;
-    sectionSubtitle: string;
-    nameLabel: string;
-    namePlaceholder: string;
-    messageLabel: string;
-    messagePlaceholder: string;
-    submitButton: string;
-    submitting: string;
-    successNotice: string;
-    emptyState: string;
-    validationError: string;
-    submitError: string;
-  };
-  share: {
-    sectionKicker: string;
-    sectionTitle: string;
-    shareButton: string;
-    copyButton: string;
-    copiedConfirm: string;
-    qrTitle: string;
-    qrDescription: string;
-    downloadQrButton: string;
-  };
   closing: {
     replayEnvelope: string;
     backToTop: string;
@@ -349,23 +324,6 @@ export const weddingContentStrings = {
       my: 'A Waltz in Cannon In D x Blue',
     },
   },
-
-  sampleWishes: [
-    {
-      id: 'sample-wish-1',
-      guestName: 'Su Myat & Ko Min',
-      message:
-        'Wishing you both a lifetime filled with gentle mornings, shared laughter, and endless love.',
-      createdAt: '2026-12-10T09:30:00.000Z',
-    },
-    {
-      id: 'sample-wish-2',
-      guestName: 'ဒေါ်ခင်မေနှင့် မိသားစု',
-      message:
-        'မင်္ဂလာသတို့သားနှင့် သတို့သမီးတို့ တစ်သက်တာလုံး စိတ်ချမ်းသာ ကိုယ်ကျန်းမာစွာဖြင့် ပျော်ရွှင်ချမ်းမြေ့ကြပါစေ။',
-      createdAt: '2026-12-12T14:15:00.000Z',
-    },
-  ],
 };
 
 export const uiStrings: Record<Language, UiStrings> = {
@@ -422,31 +380,6 @@ export const uiStrings: Record<Language, UiStrings> = {
       closeLightbox: 'Close gallery viewer',
       prevPhoto: 'Previous photograph',
       nextPhoto: 'Next photograph',
-    },
-    wishes: {
-      sectionKicker: 'Warm Blessings',
-      sectionTitle: 'Guest Wishes',
-      sectionSubtitle: 'Leave a heartfelt note or blessing for the bride and groom.',
-      nameLabel: 'Your Name',
-      namePlaceholder: 'Enter your name',
-      messageLabel: 'Your Wedding Wish',
-      messagePlaceholder: 'Write your heartfelt wishes for their new chapter...',
-      submitButton: 'Post Wish',
-      submitting: 'Posting...',
-      successNotice: 'Your warm wishes have been added to the guestbook.',
-      emptyState: 'Be the first to share a blessing for the couple.',
-      validationError: 'Please enter both your name and a wedding wish.',
-      submitError: 'Could not send your wish right now. Please try again.',
-    },
-    share: {
-      sectionKicker: 'Share the Joy',
-      sectionTitle: 'Share Invitation & QR Code',
-      shareButton: 'Share Invitation',
-      copyButton: 'Copy Link',
-      copiedConfirm: 'Invitation link copied!',
-      qrTitle: 'Invitation QR Code',
-      qrDescription: 'Scan to open on any phone or download as a printable card image.',
-      downloadQrButton: 'Download QR (PNG)',
     },
     closing: {
       replayEnvelope: 'Replay Envelope',
@@ -513,31 +446,6 @@ export const uiStrings: Record<Language, UiStrings> = {
       closeLightbox: 'ပြခန်းပိတ်ရန်',
       prevPhoto: 'ရှေ့ပုံ',
       nextPhoto: 'နောက်ပုံ',
-    },
-    wishes: {
-      sectionKicker: 'မင်္ဂလာ ဆုမွန်ကောင်းများ',
-      sectionTitle: 'ဧည့်သည်တော်များ၏ ဆုတောင်းစကား',
-      sectionSubtitle: 'မင်္ဂလာဇနီးမောင်နှံအတွက် မင်္ဂလာဆုမွန်ကောင်းများ ရေးသားပေးနိုင်ပါသည်။',
-      nameLabel: 'သင်၏ အမည်',
-      namePlaceholder: 'အမည် ရိုက်ထည့်ပါ',
-      messageLabel: 'ဆုမွန်ကောင်း စကား',
-      messagePlaceholder: 'မင်္ဂလာဇနီးမောင်နှံအတွက် ဆုတောင်းမေတ္တာ စကားလေးများ ရေးသားပါ...',
-      submitButton: 'ဆုတောင်းစကား ပေးပို့ရန်',
-      submitting: 'ပေးပို့နေပါသည်...',
-      successNotice: 'သင်၏ မင်္ဂလာဆုတောင်းစကားကို ထည့်သွင်းပြီးပါပြီ။',
-      emptyState: 'ပထမဆုံး ဆုတောင်းမေတ္တာ ပို့သပေးသူ ဖြစ်လိုက်ပါ။',
-      validationError: 'ကျေးဇူးပြု၍ အမည်နှင့် ဆုတောင်းစကား နှစ်မျိုးလုံး ဖြည့်စွက်ပါ။',
-      submitError: 'ဆုတောင်းစာ ပေးပို့မှု မအောင်မြင်ပါ။ ထပ်မံကြိုးစားကြည့်ပါ။',
-    },
-    share: {
-      sectionKicker: 'မင်္ဂလာသတင်း မျှဝေရန်',
-      sectionTitle: 'ဖိတ်စာ မျှဝေရန် နှင့် QR Code',
-      shareButton: 'ဖိတ်စာ မျှဝေရန်',
-      copyButton: 'လင့်ခ် ကူးယူရန်',
-      copiedConfirm: 'ဖိတ်စာလင့်ခ်ကို ကူးယူပြီးပါပြီ!',
-      qrTitle: 'ဖိတ်စာ QR Code',
-      qrDescription: 'ဖုန်းဖြင့် Scan ဖတ်၍ ဖွင့်နိုင်သလို ပုံအဖြစ်လည်း သိမ်းဆည်းနိုင်ပါသည်။',
-      downloadQrButton: 'QR ပုံ သိမ်းဆည်းရန် (PNG)',
     },
     closing: {
       replayEnvelope: 'ဖိတ်စာအိတ် ပြန်ကြည့်ရန်',

@@ -49,118 +49,23 @@ export const StoryGallerySection: React.FC<StoryGallerySectionProps> = ({ langua
       className="border-b border-white/40 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Our Love Story Header */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="glass-surface mx-auto max-w-3xl rounded-3xl px-6 py-9 text-center sm:px-10"
-        >
-          <p
-            className={`text-[17px] font-medium text-[#7A5622] ${
-              language === 'en' ? 'tracking-[0.22em] uppercase' : ''
-            }`}
+        {/* Photo Gallery */}
+        <div id="gallery">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="glass-surface mx-auto max-w-2xl rounded-3xl px-6 py-8 text-center sm:px-10"
           >
-            {t.story.sectionKicker}
-          </p>
-          <h2 className="mt-3 font-serif text-3xl font-medium text-[#261814] sm:text-4xl lg:text-5xl text-balance">
-            {t.story.sectionTitle}
-          </h2>
-          <FloralDivider className="mx-auto my-6 h-5 w-48" />
-          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#43322D] sm:text-base">
-            {weddingConfig.loveStory.intro[language]}
-          </p>
-        </motion.div>
-
-        {/* Vertical Timeline with Alternating Frosted Glass Image & Text */}
-        <div className="relative mt-16">
-          {/* Central luminous hairline timeline axis on desktop */}
-          <div
-            aria-hidden="true"
-            className="hidden md:block absolute left-1/2 top-4 bottom-4 w-px -translate-x-1/2 bg-white/75 shadow-[0_0_10px_rgba(255,255,255,0.85)]"
-          />
-
-          <div className="space-y-14 md:space-y-20">
-            {weddingConfig.loveStory.milestones.map((milestone, index) => {
-              const isEven = index % 2 === 0;
-              return (
-                <motion.article
-                  key={milestone.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-70px' }}
-                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-14"
-                >
-                  {/* Center crystal-glass timeline marker */}
-                  <div
-                    aria-hidden="true"
-                    className="hidden md:flex absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/85 bg-white/60 backdrop-blur-md shadow-[0_0_14px_rgba(255,255,255,0.8)]"
-                  >
-                    <span className="h-2 w-2 rounded-full bg-[#7A5622]" />
-                  </div>
-
-                  {/* Image Column */}
-                  <div className={isEven ? 'md:order-1' : 'md:order-2'}>
-                    <div className="glass-image-frame overflow-hidden rounded-3xl p-2.5">
-                      <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white/30">
-                        {!failedImages[milestone.id] ? (
-                          <img
-                            src={milestone.image}
-                            alt={milestone.imageAlt[language]}
-                            decoding="async"
-                            referrerPolicy="no-referrer"
-                            onError={() => markError(milestone.id)}
-                            className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-white/40 to-[#E8C5C8]/40">
-                            <Heart className="h-8 w-8 text-[#7A5622]" aria-hidden="true" />
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Text Column */}
-                  <div className={isEven ? 'md:order-2' : 'md:order-1'}>
-                    <div
-                      className={`glass-surface rounded-3xl p-6 sm:p-8 ${
-                        isEven ? '' : 'md:text-right'
-                      }`}
-                    >
-                      <p
-                        className={`text-[17px] font-medium text-[#7A5622] ${
-                          language === 'en' ? 'tracking-[0.18em] uppercase' : ''
-                        }`}
-                      >
-                        {String(index + 1).padStart(2, '0')} · {milestone.date[language]}
-                      </p>
-                      <h3 className="mt-2.5 font-serif text-2xl font-medium text-[#261814] sm:text-3xl">
-                        {milestone.title[language]}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#43322D] sm:text-base">
-                        {milestone.description[language]}
-                      </p>
-                    </div>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Dedicated Photo Gallery inside Our Story Area */}
-        <div id="gallery" className="mt-24 border-t border-white/45 pt-16 sm:pt-20">
-          <div className="glass-surface mx-auto max-w-2xl rounded-3xl px-6 py-8 text-center sm:px-10">
-            <h3 className="font-serif text-3xl font-medium text-[#261814] sm:text-4xl">
+            <h2 className="font-serif text-3xl font-medium text-[#261814] sm:text-4xl lg:text-5xl text-balance">
               {t.story.galleryTitle}
-            </h3>
-            <p className="mt-2 text-xs text-[#4A3832] sm:text-sm">
+            </h2>
+            <FloralDivider className="mx-auto my-5 h-5 w-44" />
+            <p className="text-xs text-[#4A3832] sm:text-sm">
               {t.story.galleryHint}
             </p>
-          </div>
+          </motion.div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {photos.map((photo, index) => (

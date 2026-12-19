@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Heart, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { weddingConfig, type Language } from '../weddingConfig';
 import { uiStrings } from '../strings';
-import { FloralCornerTopLeft, FloralDivider } from './BotanicalDecor';
+import { FloralCornerTopLeft, FloralDivider, WaxSealEmblem } from './BotanicalDecor';
 
 interface ClosingSectionProps {
   language: Language;
@@ -14,7 +14,6 @@ export const ClosingSection: React.FC<ClosingSectionProps> = ({
   language,
   onReplayEnvelope,
 }) => {
-  const [imgError, setImgError] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const t = uiStrings[language];
 
@@ -33,27 +32,15 @@ export const ClosingSection: React.FC<ClosingSectionProps> = ({
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Final Couple Photograph in Crystal Glass Frame */}
-          <div className="glass-image-frame mx-auto max-w-2xl overflow-hidden rounded-3xl p-2.5">
-            <div className="aspect-[16/9] w-full overflow-hidden rounded-2xl bg-white/30">
-              {!imgError ? (
-                <img
-                  src={weddingConfig.couple.closingPhoto}
-                  alt={`${weddingConfig.couple.brideName[language]} & ${weddingConfig.couple.groomName[language]}`}
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgError(true)}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-white/40 to-[#E8C5C8]/40">
-                  <Heart className="h-8 w-8 text-[#7A5622]" aria-hidden="true" />
-                </div>
-              )}
-            </div>
+          {/* Closing Wax Seal Emblem */}
+          <div className="flex justify-center">
+            <WaxSealEmblem
+              initials={weddingConfig.couple.initials}
+              className="h-24 w-24 sm:h-28 sm:w-28"
+            />
           </div>
 
-          <div className="glass-surface mx-auto mt-10 max-w-3xl rounded-3xl px-5 py-10 sm:px-10 sm:py-12">
+          <div className="glass-surface mx-auto mt-8 max-w-3xl rounded-3xl px-5 py-10 sm:px-10 sm:py-12">
             <FloralDivider className="mx-auto mb-7 h-5 w-48" />
 
             <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#261814] sm:text-lg">

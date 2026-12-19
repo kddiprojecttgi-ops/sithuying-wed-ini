@@ -275,9 +275,15 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
               {t.envelope.kicker}
             </p>
             <FloralDivider className="my-2.5 h-5 w-40" />
-            <h1 className="font-serif text-2xl sm:text-3xl font-medium text-[#261814] leading-snug">
+            <h1 className="font-serif text-xl sm:text-2xl font-medium text-[#261814] leading-snug">
               {weddingConfig.couple.groomName[language]}{' '}
-              <span className="italic text-[#7A5622]">&amp;</span>{' '}
+              <span
+                className={
+                  language === 'en' ? 'italic text-[#7A5622]' : 'text-[#7A5622]'
+                }
+              >
+                {t.hero.and}
+              </span>{' '}
               {weddingConfig.couple.brideName[language]}
             </h1>
             <p className="mt-2 max-w-xs text-xs sm:text-sm text-[#4A3832] leading-relaxed">

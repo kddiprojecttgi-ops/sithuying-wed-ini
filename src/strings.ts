@@ -50,8 +50,6 @@ export interface UiStrings {
     mapCaption: string;
   };
   story: {
-    sectionKicker: string;
-    sectionTitle: string;
     galleryTitle: string;
     galleryHint: string;
     closeLightbox: string;
@@ -160,87 +158,6 @@ export const weddingContentStrings = {
     address: {
       en: 'Full Venue Street Address, Township, City',
       my: 'မင်္ဂလာကျင်းပမည့် နေရာလိပ်စာအပြည့်အစုံ၊ မြို့နယ်၊ မြို့',
-    },
-  },
-
-  loveStory: {
-    intro: {
-      en: 'Every love story is beautiful, but ours is our favorite. Here are the quiet moments and milestones that brought us to this celebration.',
-      my: 'အချစ်ဇာတ်လမ်းတိုင်းသည် လှပကြသော်လည်း ကျွန်ုပ်တို့နှစ်ဦး၏ အမှတ်တရခရီးစဉ်လေးကို ချစ်ခင်ရသူများနှင့် မျှဝေခံစားလိုပါသည်။',
-    },
-    milestones: {
-      milestone1: {
-        date: {
-          en: 'Milestone Date 01',
-          my: 'ပထမဆုံး အမှတ်တရနေ့စွဲ',
-        },
-        title: {
-          en: 'The Day Our Paths Crossed',
-          my: 'ပထမဆုံး ဆုံတွေ့ခဲ့သည့်နေ့',
-        },
-        description: {
-          en: 'Share the story of how you first met—a quiet coffee, an unexpected conversation, and the moment that sparked everything.',
-          my: 'ကျွန်ုပ်တို့နှစ်ဦး စတင်ဆုံတွေ့ခဲ့ပုံ၊ မမျှော်လင့်ဘဲ စကားစမြည်ပြောဖြစ်ခဲ့ကြသည့် နွေးထွေးသော အမှတ်တရလေးကို ဤနေရာတွင် ရေးသားနိုင်ပါသည်။',
-        },
-        imageAlt: {
-          en: 'Couple walking together on a sunlit botanical path',
-          my: 'ဥယျာဉ်လမ်းလေးထဲတွင် အတူလမ်းလျှောက်နေသော စုံတွဲပုံ',
-        },
-      },
-      milestone2: {
-        date: {
-          en: 'Milestone Date 02',
-          my: 'ဒုတိယ အမှတ်တရနေ့စွဲ',
-        },
-        title: {
-          en: 'Growing Together Through Seasons',
-          my: 'အတူတကွ ဖြတ်သန်းခဲ့သော နေ့ရက်များ',
-        },
-        description: {
-          en: 'From weekend journeys to quiet evenings, every shared laugh and challenge deepened our understanding and love.',
-          my: 'ခရီးစဉ်များ၊ ပျော်ရွှင်မှုများနှင့် အခက်အခဲများကို အတူတကွ ဖြတ်သန်းရင်း တစ်ဦးကိုတစ်ဦး ပိုမိုနားလည် ချစ်ခင်လာခဲ့ကြသည်။',
-        },
-        imageAlt: {
-          en: 'Wedding keepsakes, roses, and handwritten letters',
-          my: 'မင်္ဂလာအမှတ်တရ ပန်းစည်းနှင့် ဖိတ်စာဒီဇိုင်း',
-        },
-      },
-      milestone3: {
-        date: {
-          en: 'Milestone Date 03',
-          my: 'စေ့စပ်လက်ထပ်ရန် ကတိပြုသည့်နေ့',
-        },
-        title: {
-          en: 'The Question & Our Forever Yes',
-          my: 'တစ်သက်တာ လက်တွဲရန် ကတိပြုခြင်း',
-        },
-        description: {
-          en: 'Beneath a golden sunset sky, a heartfelt promise was made to walk hand in hand for all the years to come.',
-          my: 'နေဝင်ချိန် ရွှေရောင်သန်းသော ကောင်းကင်အောက်တွင် တစ်သက်တာလုံး လက်တွဲသွားရန် ကတိသစ္စာ ပြုခဲ့ကြသည်။',
-        },
-        imageAlt: {
-          en: 'Couple embracing by a calm lake pier at sunset',
-          my: 'နေဝင်ချိန် ကန်ဘောင်တံတားပေါ်တွင် ပွေ့ဖက်နေသော စုံတွဲပုံ',
-        },
-      },
-      milestone4: {
-        date: {
-          en: 'Wedding Date',
-          my: 'မင်္ဂလာရက်မြတ်',
-        },
-        title: {
-          en: 'Beginning Our Forever Together',
-          my: 'မင်္ဂလာခရီးသစ် စတင်ခြင်း',
-        },
-        description: {
-          en: 'Now we cannot wait to celebrate our wedding day surrounded by the people who mean the world to us.',
-          my: 'ယခုအခါ ကျွန်ုပ်တို့၏ မင်္ဂလာနေ့ရက်လေးတွင် ချစ်ခင်ရသူများနှင့်အတူ ပျော်ရွှင်စွာ ဆင်နွှဲရန် စောင့်မျှော်လျက်ရှိပါသည်။',
-        },
-        imageAlt: {
-          en: 'Couple smiling beneath a floral wedding arch',
-          my: 'ပန်းမုခ်ဦးအောက်တွင် ပြုံးရွှင်နေသော သတို့သားနှင့် သတို့သမီး',
-        },
-      },
     },
   },
 
@@ -373,8 +290,6 @@ export const uiStrings: Record<Language, UiStrings> = {
       mapCaption: 'Interactive venue map — click Get Directions for turn-by-turn navigation.',
     },
     story: {
-      sectionKicker: 'Chapter by Chapter',
-      sectionTitle: 'Our Love Story',
       galleryTitle: 'Captured Moments',
       galleryHint: 'Select any photograph to view full screen',
       closeLightbox: 'Close gallery viewer',
@@ -439,8 +354,6 @@ export const uiStrings: Record<Language, UiStrings> = {
       mapCaption: 'လမ်းညွှန်ကြည့်ရှုရန် "မြေပုံလမ်းညွှန် ကြည့်ရန်" ခလုတ်ကို နှိပ်ပါ။',
     },
     story: {
-      sectionKicker: 'အချစ်ခရီးစဉ်',
-      sectionTitle: 'ကျွန်ုပ်တို့၏ အမှတ်တရများ',
       galleryTitle: 'အမှတ်တရ ပုံရိပ်များ',
       galleryHint: 'ဓာတ်ပုံကို နှိပ်၍ အကြီးချဲ့ ကြည့်ရှုနိုင်ပါသည်',
       closeLightbox: 'ပြခန်းပိတ်ရန်',

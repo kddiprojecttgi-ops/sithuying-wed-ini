@@ -81,7 +81,7 @@ export const DetailsSection: React.FC<DetailsSectionProps> = ({ language }) => {
             {weddingConfig.event.invitationMessage[language]}
           </p>
 
-          {/* Parents Names Symmetry */}
+          {/* Parents Names Symmetry 
           <div className="mt-10 grid grid-cols-1 gap-8 border-y border-white/55 py-8 sm:grid-cols-2 sm:gap-12">
             <div className="text-center">
               <p
@@ -107,7 +107,7 @@ export const DetailsSection: React.FC<DetailsSectionProps> = ({ language }) => {
                 {weddingConfig.couple.brideParents[language]}
               </p>
             </div>
-          </div>
+          </div> */}
 
           {/* Date, Day, Time Summary Strip */}
           <div className="mt-8 grid grid-cols-1 gap-6 text-center sm:grid-cols-3">

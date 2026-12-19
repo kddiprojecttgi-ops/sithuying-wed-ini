@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Expand, Heart, X } from 'lucide-react';
 import { weddingConfig, type Language } from '../weddingConfig';
@@ -108,82 +109,89 @@ export const StoryGallerySection: React.FC<StoryGallerySectionProps> = ({ langua
         </div>
       </div>
 
-      {/* Smoked Glass Fullscreen Lightbox */}
-      <AnimatePresence>
-        {selectedIndex !== null && photos[selectedIndex] && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={photos[selectedIndex].caption[language]}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1412]/72 p-4 backdrop-blur-2xl sm:p-8"
-            onClick={closeLightbox}
-          >
-            <button
-              type="button"
-              onClick={closeLightbox}
-              aria-label={t.story.closeLightbox}
-              className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/15 text-[#FDF9F4] backdrop-blur-xl transition-colors hover:bg-white/28 cursor-pointer"
-            >
-              <X className="h-5 w-5" />
-            </button>
+      {/* Smoked Glass Fullscreen Lightbox (portaled to body above sticky header & floating controls) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedIndex !== null && photos[selectedIndex] && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={photos[selectedIndex].caption[language]}
+                className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#1E1412]/78 px-4 pt-20 pb-36 backdrop-blur-2xl sm:px-8"
+                onClick={closeLightbox}
+              >
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    closeLightbox();
+                  }}
+                  aria-label={t.story.closeLightbox}
+                  className="absolute right-4 top-5 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-white/18 text-[#FDF9F4] backdrop-blur-xl transition-colors hover:bg-white/30 sm:right-6 sm:top-6 cursor-pointer"
+                >
+                  <X className="h-5 w-5" />
+                </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                showPrev();
-              }}
-              aria-label={t.story.prevPhoto}
-              className="absolute left-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-white/15 text-[#FDF9F4] backdrop-blur-xl transition-colors hover:bg-white/28 sm:left-6 cursor-pointer"
-            >
-              <ChevronLeft className="h-6 w-6" />
-            </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showPrev();
+                  }}
+                  aria-label={t.story.prevPhoto}
+                  className="absolute bottom-20 left-4 z-20 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-white/18 text-[#FDF9F4] backdrop-blur-xl transition-colors hover:bg-white/30 sm:left-6 cursor-pointer"
+                >
+                  <ChevronLeft className="h-6 w-6" />
+                </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                showNext();
-              }}
-              aria-label={t.story.nextPhoto}
-              className="absolute right-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-white/15 text-[#FDF9F4] backdrop-blur-xl transition-colors hover:bg-white/28 sm:right-6 cursor-pointer"
-            >
-              <ChevronRight className="h-6 w-6" />
-            </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showNext();
+                  }}
+                  aria-label={t.story.nextPhoto}
+                  className="absolute bottom-20 right-4 z-20 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-white/18 text-[#FDF9F4] backdrop-blur-xl transition-colors hover:bg-white/30 sm:right-6 cursor-pointer"
+                >
+                  <ChevronRight className="h-6 w-6" />
+                </button>
 
-            <motion.div
-              key={photos[selectedIndex].id}
-              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[85vh] w-full max-w-4xl text-center"
-            >
-              <div className="inline-block rounded-2xl border border-white/25 bg-white/10 p-2 backdrop-blur-xl shadow-2xl">
-                <img
-                  src={photos[selectedIndex].src}
-                  alt={photos[selectedIndex].alt[language]}
-                  referrerPolicy="no-referrer"
-                  className="mx-auto max-h-[72vh] w-auto rounded-xl object-contain"
-                />
-              </div>
-              <div className="mt-4 flex flex-col items-center gap-1 text-[#FDF9F4]">
-                <p className="font-serif text-xl sm:text-2xl">
-                  {photos[selectedIndex].caption[language]}
-                </p>
-                <p className="text-xs tracking-widest uppercase text-[#E6CFA0] tabular-nums">
-                  {selectedIndex + 1} / {photos.length}
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
+                <motion.div
+                  key={photos[selectedIndex].id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.25 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-4xl text-center"
+                >
+                  <div className="inline-block rounded-2xl border border-white/25 bg-white/10 p-2 backdrop-blur-xl shadow-2xl">
+                    <img
+                      src={photos[selectedIndex].src}
+                      alt={photos[selectedIndex].alt[language]}
+                      referrerPolicy="no-referrer"
+                      className="mx-auto max-h-[58vh] w-auto rounded-xl object-contain sm:max-h-[64vh]"
+                    />
+                  </div>
+                  <div className="mt-4 flex flex-col items-center gap-1 text-[#FDF9F4]">
+                    <p className="font-serif text-xl sm:text-2xl">
+                      {photos[selectedIndex].caption[language]}
+                    </p>
+                    <p className="text-xs tracking-widest uppercase text-[#E6CFA0] tabular-nums">
+                      {selectedIndex + 1} / {photos.length}
+                    </p>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 };

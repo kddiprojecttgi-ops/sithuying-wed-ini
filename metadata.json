@@ -1,0 +1,8 @@
+{
+  "name": "Wedding Invitation - Glass UI",
+  "description": "A romantic, bilingual (English \u0026 Myanmar) digital wedding invitation featuring an opening envelope animation, live countdown, love story timeline, photo gallery, venue map, RSVP, and guest wishes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

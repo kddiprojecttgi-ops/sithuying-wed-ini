@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "TitleMM";
+  src: url("./title_mm.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BodyMM";
+  src: url("./body_mm.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "InitialEN";
+  src: url("./initial_en.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-serif: "TitleMM", "Cormorant Garamond", "Noto Sans Myanmar", "Padauk", Georgia, serif;
+  --font-sans: "BodyMM", "Plus Jakarta Sans", "Noto Sans Myanmar", "Padauk", system-ui, -apple-system, sans-serif;
+  --font-myanmar: "BodyMM", "Noto Sans Myanmar", "Padauk", "Pyidaungsu", sans-serif;
+  --font-initials: "InitialEN", "Cormorant Garamond", Georgia, serif;
+
+  --color-ivory: #FBF8F3;
+  --color-cream: #F4EFE6;
+  --color-paper: #FDFBF7;
+  --color-blush: #E8C5C8;
+  --color-rose-muted: #924C57;
+  --color-sage: #3E5942;
+  --color-sage-soft: #E8EDE6;
+  --color-gold: #B5945B;
+  --color-gold-deep: #7A5622;
+  --color-ink: #261814;
+  --color-ink-muted: #4A3832;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F2E7E1;
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F2E7E1;
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  html[lang="my"] {
+    font-synthesis: none;
+    --tracking-tighter: 0em;
+    --tracking-tight: 0em;
+    --tracking-normal: 0em;
+    --tracking-wide: 0em;
+    --tracking-wider: 0em;
+    --tracking-widest: 0em;
+    --text-xs--line-height: 1.75;
+    --text-sm--line-height: 1.8;
+    --text-base--line-height: 1.85;
+    --text-lg--line-height: 1.85;
+    --text-xl--line-height: 1.75;
+    --text-2xl--line-height: 1.65;
+    --text-3xl--line-height: 1.55;
+    --text-4xl--line-height: 1.45;
+    --text-5xl--line-height: 1.38;
+    --text-6xl--line-height: 1.32;
+  }
+
+  html[lang="my"] body {
+    line-height: 1.85;
+    letter-spacing: 0;
+    word-spacing: 0;
+    font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Subtle organic cotton-paper texture overlay using pure CSS radial grain */
+  .paper-grain {
+    background-image: radial-gradient(rgba(122, 86, 34, 0.045) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* Focus ring accessibility */
+  :focus-visible {
+    outline: 2px solid #7A5622;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Luminous multi-tone atmospheric canvas so frosted glass visibly refracts color & light */
+  .glass-ambient-bg {
+    background:
+      radial-gradient(ellipse 65% 55% at 12% 14%, rgba(232, 169, 179, 0.62) 0%, transparent 65%),
+      radial-gradient(ellipse 58% 50% at 88% 18%, rgba(217, 186, 128, 0.56) 0%, transparent 65%),
+      radial-gradient(ellipse 62% 58% at 82% 58%, rgba(164, 192, 164, 0.54) 0%, transparent 68%),
+      radial-gradient(ellipse 60% 52% at 16% 72%, rgba(210, 176, 192, 0.52) 0%, transparent 68%),
+      radial-gradient(ellipse 70% 48% at 50% 96%, rgba(226, 194, 152, 0.48) 0%, transparent 65%),
+      linear-gradient(155deg, #F4EAE3 0%, #ECDFE0 38%, #E6E9E2 70%, #F1E5DC 100%);
+  }
+
+  /* Primary frosted glass surface */
+  .glass-surface {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 253, 250, 0.56) 0%,
+      rgba(255, 250, 246, 0.34) 100%
+    );
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+      0 20px 50px -20px rgba(68, 44, 36, 0.18),
+      0 2px 10px -2px rgba(68, 44, 36, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* Slightly denser frosted surface for nav, modals, envelope card & floating controls */
+  .glass-surface-strong {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 253, 250, 0.72) 0%,
+      rgba(252, 247, 242, 0.52) 100%
+    );
+    backdrop-filter: blur(24px) saturate(175%);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 18px 44px -18px rgba(62, 40, 32, 0.2),
+      0 2px 8px -2px rgba(62, 40, 32, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  /* Soft translucent glass tile used inside countdown or subtle accents */
+  .glass-tile {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.58) 0%,
+      rgba(255, 250, 246, 0.32) 100%
+    );
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 10px 26px -14px rgba(68, 44, 36, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  }
+
+  /* Crystal glass photo frame */
+  .glass-image-frame {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 249, 244, 0.28) 100%
+    );
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+      0 22px 50px -20px rgba(62, 40, 32, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* Frosted form input */
+  .glass-input {
+    background: rgba(255, 253, 250, 0.55);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+      inset 0 1px 3px rgba(68, 44, 36, 0.06),
+      0 1px 0 rgba(255, 255, 255, 0.65);
+    color: #261814;
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .glass-input:focus {
+    background: rgba(255, 254, 252, 0.8);
+    border-color: rgba(122, 86, 34, 0.5);
+    box-shadow:
+      0 0 0 3px rgba(181, 148, 91, 0.2),
+      inset 0 1px 2px rgba(68, 44, 36, 0.04);
+    outline: none;
+  }
+
+  /* Primary smoked-espresso glass button */
+  .glass-button-primary {
+    background: linear-gradient(
+      145deg,
+      rgba(56, 38, 32, 0.9) 0%,
+      rgba(36, 24, 20, 0.86) 100%
+    );
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #FDF9F4;
+    box-shadow:
+      0 12px 28px -10px rgba(42, 26, 22, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .glass-button-primary:hover {
+    background: linear-gradient(
+      145deg,
+      rgba(68, 47, 40, 0.95) 0%,
+      rgba(44, 30, 25, 0.92) 100%
+    );
+    box-shadow:
+      0 16px 32px -12px rgba(42, 26, 22, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  /* Secondary frosted pearl glass button */
+  .glass-button-secondary {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.64) 0%,
+      rgba(255, 249, 244, 0.4) 100%
+    );
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    color: #261814;
+    box-shadow:
+      0 10px 24px -12px rgba(68, 44, 36, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    transition: background-color 180ms ease, transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .glass-button-secondary:hover {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(255, 251, 247, 0.62) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 14px 28px -12px rgba(68, 44, 36, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+
+  /* Soft glowing glass orbs placed behind sections */
+  .glass-orb {
+    border-radius: 9999px;
+    filter: blur(60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

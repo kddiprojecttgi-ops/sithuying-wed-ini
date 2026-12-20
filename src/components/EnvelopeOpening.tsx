@@ -8,6 +8,7 @@ import { FloralCornerTopLeft, FloralDivider, WaxSealEmblem } from './BotanicalDe
 interface EnvelopeOpeningProps {
   language: Language;
   startClosing?: boolean;
+  onRevealStart?: () => void;
   onOpenComplete: () => void;
   onStartMusic: () => void;
 }
@@ -57,6 +58,7 @@ const ROSE_PETAL_BURST: RosePetalSpec[] = [
 export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
   language,
   startClosing = false,
+  onRevealStart,
   onOpenComplete,
   onStartMusic,
 }) => {
@@ -66,6 +68,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
   const [flapOnTop, setFlapOnTop] = useState<boolean>(!shouldPlayClosing);
   const timerRef = useRef<number | null>(null);
   const flapTimerRef = useRef<number | null>(null);
+  const revealTimerRef = useRef<number | null>(null);
   const t = uiStrings[language];
 
   const isOpening = phase === 'opening';
@@ -80,6 +83,10 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
       window.clearTimeout(flapTimerRef.current);
       flapTimerRef.current = null;
     }
+    if (revealTimerRef.current !== null) {
+      window.clearTimeout(revealTimerRef.current);
+      revealTimerRef.current = null;
+    }
   };
 
   useEffect(() => {
@@ -88,10 +95,10 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
     // and the closing flap passes vertical (~90deg).
     flapTimerRef.current = window.setTimeout(() => {
       setFlapOnTop(true);
-    }, 1950);
+    }, 2220);
     timerRef.current = window.setTimeout(() => {
       setPhase('idle');
-    }, 3000);
+    }, 3200);
     return clearTimers;
   }, [shouldPlayClosing]);
 
@@ -104,6 +111,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
     onStartMusic();
 
     if (prefersReducedMotion) {
+      onRevealStart?.();
       onOpenComplete();
       return;
     }
@@ -113,20 +121,32 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
     flapTimerRef.current = window.setTimeout(() => {
       setFlapOnTop(false);
     }, 300);
+    // Start revealing HeroSection mid-crossfade for one unbroken blur+zoom transition
+    revealTimerRef.current = window.setTimeout(() => {
+      onRevealStart?.();
+    }, 2250);
     timerRef.current = window.setTimeout(() => {
       onOpenComplete();
-    }, 3500);
+    }, 3450);
   };
 
   return (
     <motion.div
-      initial={shouldPlayClosing ? { opacity: 0, scale: 1.03 } : { opacity: 1, scale: 1 }}
-      animate={isOpening ? { opacity: 0, scale: 1.03 } : { opacity: 1, scale: 1 }}
+      initial={
+        shouldPlayClosing
+          ? { opacity: 0, scale: 1.18, filter: 'blur(18px)' }
+          : { opacity: 1, scale: 1, filter: 'blur(0px)' }
+      }
+      animate={
+        isOpening
+          ? { opacity: 0, scale: 1.18, filter: 'blur(18px)' }
+          : { opacity: 1, scale: 1, filter: 'blur(0px)' }
+      }
       transition={
         isOpening
-          ? { duration: 0.85, delay: 2.65, ease: [0.16, 1, 0.3, 1] }
+          ? { duration: 1.35, delay: 2.05, ease: [0.22, 1, 0.36, 1] }
           : isClosing
-            ? { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+            ? { duration: 1.05, ease: [0.22, 1, 0.36, 1] }
             : { duration: 0 }
       }
       className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden glass-ambient-bg px-4 py-6"
@@ -221,7 +241,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
                 isOpening
                   ? { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
                   : isClosing
-                    ? { duration: 0.8, delay: 1.6, ease: [0.22, 1, 0.36, 1] }
+                    ? { duration: 0.8, delay: 1.85, ease: [0.22, 1, 0.36, 1] }
                     : { duration: 0 }
               }
               style={{ transformOrigin: 'top center' }}
@@ -256,11 +276,11 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
             }
             transition={
               isOpening
-                ? { duration: 1.35, delay: 0.55, ease: [0.16, 1, 0.3, 1] }
+                ? { duration: 1.3, delay: 0.55, ease: [0.16, 1, 0.3, 1] }
                 : isClosing
                   ? {
-                      y: { duration: 1.2, delay: 0.4, ease: [0.4, 0, 0.2, 1] },
-                      opacity: { duration: 0.32, delay: 1.28, ease: 'easeIn' },
+                      y: { duration: 1.05, delay: 0.8, ease: [0.4, 0, 0.2, 1] },
+                      opacity: { duration: 0.3, delay: 1.55, ease: 'easeIn' },
                     }
                   : { duration: 0 }
             }
@@ -371,7 +391,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
             whileTap={phase === 'idle' ? { scale: 0.96 } : undefined}
             transition={
               isClosing
-                ? { duration: 0.5, delay: 2.25, ease: [0.16, 1, 0.3, 1] }
+                ? { duration: 0.5, delay: 2.45, ease: [0.16, 1, 0.3, 1] }
                 : { duration: 0.4 }
             }
             className="absolute left-1/2 top-[53%] z-30 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full focus-visible:ring-2 focus-visible:ring-[#7A5622] disabled:pointer-events-none"
@@ -389,7 +409,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
           animate={{ opacity: 1, y: 0 }}
           transition={
             isClosing
-              ? { duration: 0.5, delay: 2.45, ease: [0.16, 1, 0.3, 1] }
+              ? { duration: 0.5, delay: 2.6, ease: [0.16, 1, 0.3, 1] }
               : { duration: 0 }
           }
           className="mt-8 flex flex-col items-center text-center"

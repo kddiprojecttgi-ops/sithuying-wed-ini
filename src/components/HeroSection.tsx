@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, Heart } from 'lucide-react';
 import { weddingConfig, type Language } from '../weddingConfig';
@@ -7,6 +7,7 @@ import { FloralCornerTopLeft, FloralDivider } from './BotanicalDecor';
 
 interface HeroSectionProps {
   language: Language;
+  isRevealed?: boolean;
 }
 
 const PETAL_POSITIONS = [
@@ -16,10 +17,23 @@ const PETAL_POSITIONS = [
   { left: '89%', delay: 4.1, duration: 14, size: 13 },
 ];
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ language }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  language,
+  isRevealed = true,
+}) => {
   const [imgError, setImgError] = useState(false);
+  const [revealSettled, setRevealSettled] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const t = uiStrings[language];
+
+  const showBlurZoom = !prefersReducedMotion;
+  const activeReveal = showBlurZoom && isRevealed;
+
+  useEffect(() => {
+    if (!isRevealed) {
+      setRevealSettled(false);
+    }
+  }, [isRevealed]);
 
   return (
     <section
@@ -56,15 +70,39 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ language }) => {
         </div>
       )}
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+      <motion.div
+        initial={
+          showBlurZoom
+            ? { opacity: 0.55, scale: 0.9, filter: 'blur(18px)' }
+            : false
+        }
+        animate={
+          !showBlurZoom
+            ? { opacity: 1, scale: 1, filter: 'none' }
+            : activeReveal
+              ? {
+                  opacity: 1,
+                  scale: 1,
+                  filter: revealSettled ? 'none' : 'blur(0px)',
+                }
+              : { opacity: 0.55, scale: 0.9, filter: 'blur(18px)' }
+        }
+        transition={
+          activeReveal && !revealSettled
+            ? { duration: 1.6, ease: [0.22, 1, 0.36, 1] }
+            : { duration: 0 }
+        }
+        onAnimationComplete={() => {
+          if (isRevealed) setRevealSettled(true);
+        }}
+        style={{
+          willChange: activeReveal && !revealSettled ? 'transform, filter, opacity' : 'auto',
+        }}
+        className="relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20"
+      >
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Frosted Glass Typographic Centerpiece */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="glass-surface rounded-3xl px-7 py-10 text-center sm:px-10 sm:py-12 lg:col-span-6 lg:text-left"
-          >
+          <div className="glass-surface rounded-3xl px-7 py-10 text-center sm:px-10 sm:py-12 lg:col-span-6 lg:text-left">
             <p
               className={`text-[17px] font-medium text-[#7A5622] ${
                 language === 'en' ? 'tracking-[0.2em] uppercase' : ''
@@ -104,15 +142,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ language }) => {
                 <ArrowDown className="h-4 w-4 text-[#7A5622]" aria-hidden="true" />
               </p>
             </div>
-          </motion.div>
+          </div>
 
           {/* Crystal Glass Couple Portrait Arch */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto w-full max-w-md lg:col-span-6 lg:max-w-lg"
-          >
+          <div className="mx-auto w-full max-w-md lg:col-span-6 lg:max-w-lg">
             <div className="glass-image-frame relative rounded-t-[180px] rounded-b-3xl p-3">
               <div className="aspect-[3/4] w-full overflow-hidden rounded-t-[168px] rounded-b-2xl bg-white/30">
                 {!imgError ? (
@@ -135,9 +168,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ language }) => {
                 )}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };

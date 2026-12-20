@@ -1,15 +1,32 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { weddingConfig, type Language } from '../weddingConfig';
 import { uiStrings } from '../strings';
 
 interface NavbarProps {
   language: Language;
+  forceHidden?: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ language }) => {
+export const Navbar: React.FC<NavbarProps> = ({ language, forceHidden = false }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const t = uiStrings[language];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const isScrolled = window.scrollY > 40;
+      setScrolled(isScrolled);
+      if (!isScrolled) {
+        setMobileOpen(false);
+      }
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const visible = scrolled && !forceHidden;
 
   const navItems = [
     { href: '#home', label: t.nav.home },
@@ -24,7 +41,14 @@ export const Navbar: React.FC<NavbarProps> = ({ language }) => {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/60 bg-white/40 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_10px_30px_-18px_rgba(62,38,30,0.22),inset_0_-1px_0_rgba(255,255,255,0.45)]">
+    <header
+      aria-hidden={!visible}
+      className={`fixed top-0 inset-x-0 z-40 border-b border-white/60 bg-white/40 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_10px_30px_-18px_rgba(62,38,30,0.22),inset_0_-1px_0_rgba(255,255,255,0.45)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        visible
+          ? 'translate-y-0 opacity-100 pointer-events-auto'
+          : '-translate-y-full opacity-0 pointer-events-none'
+      }`}
+    >
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:gap-8 sm:px-6">
         {/* Zone 1: Single-element Brand Monogram */}
         <a

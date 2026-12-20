@@ -2,6 +2,15 @@ import { weddingContentStrings, type BilingualText, type Language } from './stri
 
 export type { BilingualText, Language };
 
+export interface TimelineMilestone {
+  id: string;
+  date: BilingualText;
+  title: BilingualText;
+  description: BilingualText;
+  image: string;
+  imageAlt: BilingualText;
+}
+
 export interface GalleryPhoto {
   id: string;
   src: string;
@@ -61,6 +70,11 @@ export interface WeddingConfig {
     googleMapsEmbedUrl: string;
   };
 
+  loveStory: {
+    intro: BilingualText;
+    milestones: TimelineMilestone[];
+  };
+
   gallery: GalleryPhoto[];
 
   closing: {
@@ -115,6 +129,44 @@ export const weddingConfig: WeddingConfig = {
     photo: '/src/assets/images/venue_garden_pavilion_1797485328507.jpg',
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Yangon+Botanical+Garden',
     googleMapsEmbedUrl: '',
+  },
+
+  loveStory: {
+    intro: weddingContentStrings.loveStory.intro,
+    milestones: [
+      {
+        id: 'milestone-1',
+        date: weddingContentStrings.loveStory.milestones.milestone1.date,
+        title: weddingContentStrings.loveStory.milestones.milestone1.title,
+        description: weddingContentStrings.loveStory.milestones.milestone1.description,
+        image: '/src/assets/images/story_first_meet_1797485329929.jpg',
+        imageAlt: weddingContentStrings.loveStory.milestones.milestone1.imageAlt,
+      },
+      {
+        id: 'milestone-2',
+        date: weddingContentStrings.loveStory.milestones.milestone2.date,
+        title: weddingContentStrings.loveStory.milestones.milestone2.title,
+        description: weddingContentStrings.loveStory.milestones.milestone2.description,
+        image: '/src/assets/images/gallery_floral_details_1797485331448.jpg',
+        imageAlt: weddingContentStrings.loveStory.milestones.milestone2.imageAlt,
+      },
+      {
+        id: 'milestone-3',
+        date: weddingContentStrings.loveStory.milestones.milestone3.date,
+        title: weddingContentStrings.loveStory.milestones.milestone3.title,
+        description: weddingContentStrings.loveStory.milestones.milestone3.description,
+        image: '/src/assets/images/story_proposal_1797485330695.jpg',
+        imageAlt: weddingContentStrings.loveStory.milestones.milestone3.imageAlt,
+      },
+      {
+        id: 'milestone-4',
+        date: weddingContentStrings.loveStory.milestones.milestone4.date,
+        title: weddingContentStrings.loveStory.milestones.milestone4.title,
+        description: weddingContentStrings.loveStory.milestones.milestone4.description,
+        image: '/src/assets/images/hero_couple_portrait_1797485330459.jpg',
+        imageAlt: weddingContentStrings.loveStory.milestones.milestone4.imageAlt,
+      },
+    ],
   },
 
   gallery: [

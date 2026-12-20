@@ -24,6 +24,8 @@ export default function App() {
     }
   });
   const [envelopeReplay, setEnvelopeReplay] = useState(false);
+  const [heroEntering, setHeroEntering] = useState(false);
+  const [isClosingToReplay, setIsClosingToReplay] = useState(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -31,6 +33,7 @@ export default function App() {
 
   const musicRef = useRef<WeddingMusicEngine | null>(null);
   const userPausedRef = useRef(false);
+  const replayStartTimerRef = useRef<number | null>(null);
   const replayScrollTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -80,6 +83,9 @@ export default function App() {
 
     return () => {
       cleanupUnlock();
+      if (replayStartTimerRef.current !== null) {
+        window.clearTimeout(replayStartTimerRef.current);
+      }
       if (replayScrollTimerRef.current !== null) {
         window.clearTimeout(replayScrollTimerRef.current);
       }
@@ -121,9 +127,14 @@ export default function App() {
     musicRef.current?.setVolume(nextVol);
   };
 
+  const handleRevealStart = () => {
+    setHeroEntering(true);
+  };
+
   const handleOpenComplete = () => {
     setEnvelopeOpened(true);
     setEnvelopeReplay(false);
+    setHeroEntering(false);
     try {
       sessionStorage.setItem(ENVELOPE_SESSION_KEY, '1');
     } catch {
@@ -132,24 +143,43 @@ export default function App() {
   };
 
   const handleReplayEnvelope = () => {
+    if (isClosingToReplay) return;
+    if (replayStartTimerRef.current !== null) {
+      window.clearTimeout(replayStartTimerRef.current);
+    }
     if (replayScrollTimerRef.current !== null) {
       window.clearTimeout(replayScrollTimerRef.current);
     }
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setEnvelopeReplay(true);
-    setEnvelopeOpened(false);
     try {
       sessionStorage.removeItem(ENVELOPE_SESSION_KEY);
     } catch {
       // Ignore storage failures
     }
+
     if (prefersReducedMotion) {
+      setHeroEntering(false);
+      setEnvelopeReplay(true);
+      setEnvelopeOpened(false);
       window.scrollTo({ top: 0, behavior: 'auto' });
-    } else {
-      replayScrollTimerRef.current = window.setTimeout(() => {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }, 500);
+      return;
     }
+
+    // 1. Blur & zoom out the Closing page smoothly
+    setIsClosingToReplay(true);
+    setHeroEntering(false);
+
+    // 2. Overlap the Envelope blur & zoom-out entrance mid-crossfade
+    replayStartTimerRef.current = window.setTimeout(() => {
+      setEnvelopeReplay(true);
+      setEnvelopeOpened(false);
+    }, 420);
+
+    // 3. Silently scroll to top & reset the page wrapper once covered by the envelope
+    replayScrollTimerRef.current = window.setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      setIsClosingToReplay(false);
+    }, 1050);
   };
 
   return (
@@ -173,26 +203,39 @@ export default function App() {
             key={envelopeReplay ? 'envelope-replay' : 'envelope-initial'}
             language={language}
             startClosing={envelopeReplay}
+            onRevealStart={handleRevealStart}
             onOpenComplete={handleOpenComplete}
             onStartMusic={startMusic}
           />
         )}
       </AnimatePresence>
 
-      <div aria-hidden={!envelopeOpened} className={envelopeOpened ? '' : 'pointer-events-none select-none'}>
-        <Navbar language={language} />
+      <div
+        aria-hidden={!envelopeOpened || isClosingToReplay}
+        className={envelopeOpened && !isClosingToReplay ? '' : 'pointer-events-none select-none'}
+      >
+        <Navbar language={language} forceHidden={!envelopeOpened || isClosingToReplay} />
 
-        <main className="relative z-10">
-          <HeroSection language={language} />
-          <DetailsSection language={language} />
-          <VenueSection language={language} />
-          <StoryGallerySection language={language} />
-        </main>
+        <div
+          className={`origin-bottom transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isClosingToReplay ? 'scale-[0.88] opacity-0 blur-[18px]' : 'scale-100 opacity-100'
+          }`}
+        >
+          <main className="relative z-10">
+            <HeroSection
+              language={language}
+              isRevealed={(envelopeOpened || heroEntering) && !isClosingToReplay}
+            />
+            <DetailsSection language={language} />
+            <VenueSection language={language} revealEnabled={envelopeOpened} />
+            <StoryGallerySection language={language} revealEnabled={envelopeOpened} />
+          </main>
 
-        <ClosingSection
-          language={language}
-          onReplayEnvelope={handleReplayEnvelope}
-        />
+          <ClosingSection
+            language={language}
+            onReplayEnvelope={handleReplayEnvelope}
+          />
+        </div>
 
         <FloatingControls
           language={language}

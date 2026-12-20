@@ -60,26 +60,17 @@ export const FloralDivider: React.FC<FloralProps> = ({ className = '' }) => (
     aria-hidden="true"
     className={className}
   >
-    <line x1="16" y1="20" x2="122" y2="20" stroke="#B5945B" strokeOpacity="0.38" strokeWidth="0.9" />
-    <line x1="198" y1="20" x2="304" y2="20" stroke="#B5945B" strokeOpacity="0.38" strokeWidth="0.9" />
+    <line x1="16" y1="20" x2="136" y2="20" stroke="#B5945B" strokeOpacity="0.42" strokeWidth="0.9" />
+    <line x1="184" y1="20" x2="304" y2="20" stroke="#B5945B" strokeOpacity="0.42" strokeWidth="0.9" />
     <path
-      d="M132 20C140 12 148 12 154 20C148 28 140 28 132 20Z"
-      fill="#6E7F6B"
-      fillOpacity="0.22"
-      stroke="#6E7F6B"
-      strokeOpacity="0.55"
-      strokeWidth="0.8"
+      d="M160 12.8C157 6.8 146 7.3 146 15.5C146 22.1 153 26.9 160 31.8C167 26.9 174 22.1 174 15.5C174 7.3 163 6.8 160 12.8Z"
+      fill="none"
+      stroke="#D47A8A"
+      strokeOpacity="0.9"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     />
-    <path
-      d="M188 20C180 12 172 12 166 20C172 28 180 28 188 20Z"
-      fill="#6E7F6B"
-      fillOpacity="0.22"
-      stroke="#6E7F6B"
-      strokeOpacity="0.55"
-      strokeWidth="0.8"
-    />
-    <circle cx="160" cy="20" r="6" fill="#E8C5C8" fillOpacity="0.6" stroke="#B5945B" strokeOpacity="0.7" strokeWidth="0.9" />
-    <circle cx="160" cy="20" r="2" fill="#8A6D3B" />
   </svg>
 );
 

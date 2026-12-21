@@ -104,11 +104,11 @@ export const weddingContentStrings = {
   event: {
     displayDate: {
       en: 'March 11, 2028',
-      my: '၂၀၂၈ ခုနှစ်၊ မတ် ၁၁ ရက်',
+      my: '၂၀၂၈ ခုနှစ်၊ မတ်လ ၁၁ ရက်',
     },
     displayDay: {
       en: 'Saturday',
-      my: 'စနေနေ့)',
+      my: 'စနေနေ့',
     },
     displayTime: {
       en: '04:00 PM',
@@ -116,7 +116,7 @@ export const weddingContentStrings = {
     },
     heroMessage: {
       en: 'Two hearts, one journey, surrounded by the warmth of family and cherished friends.',
-      my: 'ချစ်ခင်ရသော မိဘဆွေမျိုး မိတ်သင်္ဂဟများ၏ ရှေ့မှောက်တွင် ဘဝခရီးတစ်ခုကို အတူတကွ စတင်လိုပါသည်။',
+      my: 'ချစ်ခင်ရသော မိဘဆွေမျိုး မိတ်သင်္ဂဟများ၏ ရှေ့မှောက်တွင် ဘဝခရီးတစ်ခုကို \nအတူတကွ စတင်လိုပါသည်။',
     },
     invitationMessage: {
       en: 'Together with our beloved parents, we joyfully invite you to join us as we exchange our vows and celebrate the beginning of our forever.',
@@ -133,7 +133,7 @@ export const weddingContentStrings = {
       },
       description: {
         en: 'Floral garden procession, blessing ceremony, and exchange of wedding vows.',
-        my: 'မင်္ဂလာသတို့သားနှင့် သတို့သမီး ကြွရောက်ခြင်း၊ မင်္ဂလာဆုတောင်းမေတ္တာ ပို့သခြင်းနှင့် ကတိသစ္စာပြုခြင်း။',
+        my: 'မင်္ဂလာသတို့သားနှင့် သတို့သမီး ကြွရောက်ခြင်း၊ မင်္ဂလာဆုတောင်းမေတ္တာ ပို့သခြင်းနှင့် \nကတိသစ္စာပြုခြင်း။',
       },
     },
     reception: {
@@ -147,7 +147,7 @@ export const weddingContentStrings = {
       },
       description: {
         en: 'Seated garden luncheon, toasts, acoustic music, and photographs with our guests.',
-        my: 'ကြွရောက်လာသော ဧည့်သည်တော်များအား မင်္ဂလာညနေစာဖြင့် တည်ခင်းဧည့်ခံခြင်းနှင့် အမှတ်တရ ဓာတ်ပုံရိုက်ကူးခြင်း။',
+        my: 'ကြွရောက်လာသော ဧည့်သည်တော်များအား မင်္ဂလာညနေစာဖြင့် \nတည်ခင်းဧည့်ခံခြင်းနှင့် အမှတ်တရ ဓာတ်ပုံရိုက်ကူးခြင်း။',
       },
     },
   },
@@ -166,7 +166,7 @@ export const weddingContentStrings = {
   loveStory: {
     intro: {
       en: 'Every love story is beautiful, but ours is our favorite. Here are the quiet moments and milestones that brought us to this celebration.',
-      my: 'အချစ်ဇာတ်လမ်းတိုင်းသည် လှပကြသော်လည်း ကျွန်ုပ်တို့နှစ်ဦး၏ အမှတ်တရခရီးစဉ်လေးကို ချစ်ခင်ရသူများနှင့် မျှဝေခံစားလိုပါသည်။',
+      my: 'အချစ်ဇာတ်လမ်းတိုင်းသည် လှပကြသော်လည်း ကျွန်ုပ်တို့နှစ်ဦး၏ အမှတ်တရခရီးစဉ်လေးကို \nချစ်ခင်ရသူများနှင့် မျှဝေခံစားလိုပါသည်။',
     },
     milestones: {
       milestone1: {
@@ -310,7 +310,7 @@ export const weddingContentStrings = {
   closing: {
     thankYouMessage: {
       en: 'Thank you for being a meaningful part of our lives and for sharing in the joy of our wedding day.',
-      my: 'ကျွန်ုပ်တို့၏ ဘဝခရီးတစ်လျှောက် ချစ်ခင်အားပေးခဲ့ကြသည့်အတွက်လည်းကောင်း၊ မင်္ဂလာအခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးသည့်အတွက်လည်းကောင်း အထူးပင် ကျေးဇူးတင်ရှိပါသည်။',
+      my: 'ကျွန်ုပ်တို့၏ ဘဝခရီးတစ်လျှောက် ချစ်ခင်အားပေးခဲ့ကြသည့်အတွက်လည်းကောင်း၊ \nမင်္ဂလာအခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးသည့်အတွက်လည်းကောင်း \nအထူးပင် ကျေးဇူးတင်ရှိပါသည်။',
     },
     bestWishesMessage: {
       en: 'With all our love and gratitude, we look forward to celebrating together.',

@@ -113,7 +113,7 @@ export const weddingConfig: WeddingConfig = {
   },
 
   event: {
-    weddingDateISO: '2027-02-14T10:00:00+06:30',
+    weddingDateISO: '2028-03-11T16:00:00+06:30',
     displayDate: weddingContentStrings.event.displayDate,
     displayDay: weddingContentStrings.event.displayDay,
     displayTime: weddingContentStrings.event.displayTime,

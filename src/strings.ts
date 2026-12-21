@@ -103,16 +103,16 @@ export const weddingContentStrings = {
 
   event: {
     displayDate: {
-      en: 'Wedding Date (e.g., February 14, 2027)',
-      my: 'မင်္ဂလာရက်မြတ် (ဥပမာ - ၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ ၁၄ ရက်)',
+      en: 'March 11, 2028',
+      my: '၂၀၂၈ ခုနှစ်၊ မတ် ၁၁ ရက်',
     },
     displayDay: {
-      en: 'Wedding Day (e.g., Sunday)',
-      my: 'နေ့ရက် (ဥပမာ - တနင်္ဂနွေနေ့)',
+      en: 'Saturday',
+      my: 'စနေနေ့)',
     },
     displayTime: {
-      en: 'Wedding Time (e.g., 10:00 AM – 2:00 PM)',
-      my: 'အချိန် (ဥပမာ - နံနက် ၁၀:၀၀ နာရီ မှ နေ့လယ် ၂:၀၀ နာရီ)',
+      en: '04:00 PM',
+      my: 'ညနေ ၄:၀၀ နာရီ',
     },
     heroMessage: {
       en: 'Two hearts, one journey, surrounded by the warmth of family and cherished friends.',
@@ -128,8 +128,8 @@ export const weddingContentStrings = {
         my: 'မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနား',
       },
       time: {
-        en: '10:00 AM — Morning Vows',
-        my: 'နံနက် ၁၀:၀၀ နာရီ — မင်္ဂလာအခမ်းအနား စတင်ချိန်',
+        en: '4:00 PM, Evening Vows',
+        my: 'ညနေ ၄:၀၀ နာရီ — မင်္ဂလာအခမ်းအနား စတင်ချိန်',
       },
       description: {
         en: 'Floral garden procession, blessing ceremony, and exchange of wedding vows.',
@@ -138,16 +138,16 @@ export const weddingContentStrings = {
     },
     reception: {
       title: {
-        en: 'Wedding Reception & Luncheon',
-        my: 'မင်္ဂလာနေ့လယ်စာ တည်ခင်းဧည့်ခံခြင်း',
+        en: 'Wedding Reception',
+        my: 'မင်္ဂလာညနေစာ တည်ခင်းဧည့်ခံခြင်း',
       },
       time: {
-        en: '11:30 AM – 2:00 PM — Celebration Feast',
-        my: 'နံနက် ၁၁:၃၀ နာရီ မှ နေ့လယ် ၂:၀၀ နာရီ — ဧည့်ခံကျွေးမွေးချိန်',
+        en: '4:00 PM — Celebration Feast',
+        my: 'ညနေ ၄:၀၀ နာရီ — ဧည့်ခံကျွေးမွေးချိန်',
       },
       description: {
         en: 'Seated garden luncheon, toasts, acoustic music, and photographs with our guests.',
-        my: 'ကြွရောက်လာသော ဧည့်သည်တော်များအား မင်္ဂလာနေ့လယ်စာဖြင့် တည်ခင်းဧည့်ခံခြင်းနှင့် အမှတ်တရ ဓာတ်ပုံရိုက်ကူးခြင်း။',
+        my: 'ကြွရောက်လာသော ဧည့်သည်တော်များအား မင်္ဂလာညနေစာဖြင့် တည်ခင်းဧည့်ခံခြင်းနှင့် အမှတ်တရ ဓာတ်ပုံရိုက်ကူးခြင်း။',
       },
     },
   },
@@ -176,7 +176,7 @@ export const weddingContentStrings = {
         },
         title: {
           en: 'The Day Our Paths Crossed',
-          my: 'ပထမဆုံး ဆုံတွေ့ခဲ့သည့်နေ့',
+          my: 'ပထမဆုံး ဆုံဆည်းခြင်း',
         },
         description: {
           en: 'Share the story of how you first met—a quiet coffee, an unexpected conversation, and the moment that sparked everything.',
@@ -247,62 +247,62 @@ export const weddingContentStrings = {
   gallery: {
     gal1: {
       alt: {
-        en: 'Couple portrait under floral arch',
-        my: 'ပန်းမုခ်ဦးအောက်မှ အမှတ်တရ ဓာတ်ပုံ',
+        en: '',
+        my: '',
       },
       caption: {
-        en: 'Beneath the Garden Arch',
-        my: 'ပန်းဥယျာဉ် မုခ်ဦးအောက်ဝယ်',
+        en: '',
+        my: '',
       },
     },
     gal2: {
       alt: {
-        en: 'Morning stroll through botanical gardens',
-        my: 'နံနက်ခင်း ဥယျာဉ်လမ်းလျှောက် ဓာတ်ပုံ',
+        en: '',
+        my: '',
       },
       caption: {
-        en: 'Morning Sunlight Stroll',
-        my: 'နံနက်ခင်း နေခြည်နွေးနွေး',
+        en: '',
+        my: '',
       },
     },
     gal3: {
       alt: {
-        en: 'Lakeside sunset embrace',
-        my: 'နေဝင်ချိန် ကန်ဘေးအမှတ်တရ',
+        en: '',
+        my: '',
       },
       caption: {
-        en: 'Sunset Promise by the Lake',
-        my: 'ကန်ရေပြင်ထက်မှ နေဝင်ချိန် ကတိသစ္စာ',
+        en: '',
+        my: '',
       },
     },
     gal4: {
       alt: {
-        en: 'Wedding invitation suite with blush roses and wax seal',
-        my: 'ပန်းနုရောင်နှင်းဆီနှင့် ဖိတ်စာအမှတ်တရ',
+        en: '',
+        my: '',
       },
       caption: {
-        en: 'Ivory Paper & Blush Blooms',
-        my: 'မင်္ဂလာဖိတ်စာနှင့် ပန်းပွင့်လွှာများ',
+        en: '',
+        my: '',
       },
     },
     gal5: {
       alt: {
-        en: 'Reception pavilion at twilight with candlelit floral tables',
-        my: 'မင်္ဂလာဧည့်ခံပွဲ ခန်းမအပြင်အဆင်',
+        en: '',
+        my: '',
       },
       caption: {
-        en: 'Candlelit Garden Reception',
-        my: 'ဖယောင်းတိုင်မီးရောင်အောက်မှ မင်္ဂလာညစာစားပွဲ',
+        en: '',
+        my: '',
       },
     },
     gal6: {
       alt: {
-        en: 'Couple walking across wildflower meadow at sunset',
-        my: 'တောပန်းခင်းထဲတွင် လက်တွဲလျှောက်နေသော စုံတွဲ',
+        en: '',
+        my: '',
       },
       caption: {
-        en: 'Into Our Golden Forever',
-        my: 'ရွှေရောင်သန်းသော အနာဂတ်ဆီသို့',
+        en: '',
+        my: '',
       },
     },
   },
@@ -401,9 +401,9 @@ export const uiStrings: Record<Language, UiStrings> = {
     },
     nav: {
       home: 'ဖိတ်ကြားလွှာ',
-      details: 'အစီအစဉ်',
-      venue: 'နေရာ',
-      story: 'ဓါတ်ပုံများ',
+      details: 'မင်္ဂလာအခမ်းအနား အစီအစဉ်',
+      venue: 'ကျင်းပမည့်နေရာ',
+      story: 'အချစ်ခရီးစဉ်',
       closing: 'နိဂုံး',
       menuLabel: 'မီနူးဖွင့်ရန်',
       primaryAriaLabel: 'ပင်မလမ်းညွှန်',

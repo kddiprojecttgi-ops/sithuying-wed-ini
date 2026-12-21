@@ -267,7 +267,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
             className="pointer-events-none absolute inset-x-4 top-3 bottom-3 z-[12] flex flex-col items-center justify-center rounded-xl glass-surface-strong px-5 py-6 text-center"
           >
             <p
-              className={`text-[16px] font-medium text-[#7A5622] ${
+              className={`font-serif text-[21px] sm:text-[24px] leading-[1.5] font-medium text-[#7A5622] ${
                 language === 'en' ? 'tracking-[0.22em] uppercase' : ''
               }`}
             >

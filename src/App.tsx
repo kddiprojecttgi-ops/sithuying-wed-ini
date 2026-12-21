@@ -33,8 +33,12 @@ export default function App() {
 
   const musicRef = useRef<WeddingMusicEngine | null>(null);
   const userPausedRef = useRef(false);
-  const replayStartTimerRef = useRef<number | null>(null);
-  const replayScrollTimerRef = useRef<number | null>(null);
+  const replayTimersRef = useRef<number[]>([]);
+
+  const clearReplayTimers = () => {
+    replayTimersRef.current.forEach((id) => window.clearTimeout(id));
+    replayTimersRef.current = [];
+  };
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -83,12 +87,7 @@ export default function App() {
 
     return () => {
       cleanupUnlock();
-      if (replayStartTimerRef.current !== null) {
-        window.clearTimeout(replayStartTimerRef.current);
-      }
-      if (replayScrollTimerRef.current !== null) {
-        window.clearTimeout(replayScrollTimerRef.current);
-      }
+      clearReplayTimers();
       engine.destroy();
       musicRef.current = null;
     };
@@ -96,10 +95,7 @@ export default function App() {
 
   const startMusic = async () => {
     if (!musicRef.current || userPausedRef.current) return;
-    const started = await musicRef.current.start();
-    if (started) {
-      setIsPlaying(true);
-    }
+    await musicRef.current.start();
   };
 
   const handleTogglePlay = async () => {
@@ -144,12 +140,7 @@ export default function App() {
 
   const handleReplayEnvelope = () => {
     if (isClosingToReplay) return;
-    if (replayStartTimerRef.current !== null) {
-      window.clearTimeout(replayStartTimerRef.current);
-    }
-    if (replayScrollTimerRef.current !== null) {
-      window.clearTimeout(replayScrollTimerRef.current);
-    }
+    clearReplayTimers();
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     try {
       sessionStorage.removeItem(ENVELOPE_SESSION_KEY);
@@ -170,16 +161,17 @@ export default function App() {
     setHeroEntering(false);
 
     // 2. Overlap the Envelope blur & zoom-out entrance mid-crossfade
-    replayStartTimerRef.current = window.setTimeout(() => {
-      setEnvelopeReplay(true);
-      setEnvelopeOpened(false);
-    }, 420);
-
     // 3. Silently scroll to top & reset the page wrapper once covered by the envelope
-    replayScrollTimerRef.current = window.setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      setIsClosingToReplay(false);
-    }, 1050);
+    replayTimersRef.current = [
+      window.setTimeout(() => {
+        setEnvelopeReplay(true);
+        setEnvelopeOpened(false);
+      }, 420),
+      window.setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        setIsClosingToReplay(false);
+      }, 1050),
+    ];
   };
 
   return (

@@ -39,36 +39,29 @@ export class WeddingMusicEngine {
   private playing = false;
   private onStateChange?: (playing: boolean) => void;
 
+  private setPlaying(next: boolean) {
+    this.playing = next;
+    this.onStateChange?.(next);
+  }
+
   constructor(musicUrl: string, onStateChange?: (playing: boolean) => void) {
     this.onStateChange = onStateChange;
 
-    if (musicUrl && musicUrl.trim().length > 0 && typeof Audio !== 'undefined') {
+    const trimmedUrl = musicUrl.trim();
+    if (trimmedUrl && typeof Audio !== 'undefined') {
       this.usingUrl = true;
-      const audio = new Audio(musicUrl.trim());
+      const audio = new Audio(trimmedUrl);
       audio.preload = 'auto';
       audio.loop = true;
       audio.volume = this.volume;
       audio.setAttribute('playsinline', '');
       audio.setAttribute('webkit-playsinline', '');
 
-      audio.addEventListener('playing', () => {
-        this.playing = true;
-        this.onStateChange?.(true);
-      });
-      audio.addEventListener('pause', () => {
-        this.playing = false;
-        this.onStateChange?.(false);
-      });
-      audio.addEventListener('ended', () => {
-        if (!audio.loop) {
-          this.playing = false;
-          this.onStateChange?.(false);
-        }
-      });
+      audio.addEventListener('playing', () => this.setPlaying(true));
+      audio.addEventListener('pause', () => this.setPlaying(false));
       audio.addEventListener('error', () => {
         this.urlLoadFailed = true;
-        this.playing = false;
-        this.onStateChange?.(false);
+        this.setPlaying(false);
       });
 
       this.audioEl = audio;
@@ -124,16 +117,14 @@ export class WeddingMusicEngine {
           this.audioEl.load();
         }
         await this.audioEl.play();
-        this.playing = true;
-        this.onStateChange?.(true);
+        this.setPlaying(true);
         return true;
       } catch (err) {
         const name = err instanceof Error ? err.name : '';
         // Only fall back to synth if the media URL actually errored/unsupported;
         // keep usingUrl intact on autoplay/gesture rejections so Play button retries the MP3.
         if (name !== 'NotSupportedError' && !this.audioEl.error) {
-          this.playing = false;
-          this.onStateChange?.(false);
+          this.setPlaying(false);
           return false;
         }
         this.urlLoadFailed = true;
@@ -147,30 +138,25 @@ export class WeddingMusicEngine {
       }
       if (!this.audioCtx) return false;
 
-      this.playing = true;
-      this.onStateChange?.(true);
+      this.setPlaying(true);
       this.playSoftNote();
       this.intervalId = window.setInterval(() => {
         this.playSoftNote();
       }, 780);
       return true;
     } catch {
-      this.playing = false;
-      this.onStateChange?.(false);
+      this.setPlaying(false);
       return false;
     }
   }
 
   pause() {
-    this.playing = false;
-    if (this.audioEl) {
-      this.audioEl.pause();
-    }
+    this.audioEl?.pause();
     if (this.intervalId !== null) {
       window.clearInterval(this.intervalId);
       this.intervalId = null;
     }
-    this.onStateChange?.(false);
+    this.setPlaying(false);
   }
 
   setVolume(nextVolume: number) {

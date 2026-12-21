@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { weddingConfig, type Language } from '../weddingConfig';
 import { uiStrings } from '../strings';
+import { InitialsText } from './BotanicalDecor';
 
 interface NavbarProps {
   language: Language;
@@ -55,7 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({ language, forceHidden = false })
           href="#home"
           className="font-initials text-2xl text-[#261814] whitespace-nowrap shrink-0"
         >
-          {weddingConfig.couple.initials}
+          <InitialsText initials={weddingConfig.couple.initials} />
         </a>
 
         {/* Zone 2: 5 concise single-line nav links */}

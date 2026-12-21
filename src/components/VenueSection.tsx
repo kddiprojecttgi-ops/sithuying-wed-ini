@@ -4,7 +4,7 @@ import { ExternalLink, MapPin, Navigation } from 'lucide-react';
 import { weddingConfig, type Language } from '../weddingConfig';
 import { uiStrings } from '../strings';
 import { FloralDivider } from './BotanicalDecor';
-import { PhotoCardReveal } from './PhotoCardReveal';
+import { PhotoCardReveal, PhotoFade } from './PhotoCardReveal';
 
 interface VenueSectionProps {
   language: Language;
@@ -61,13 +61,7 @@ export const VenueSection: React.FC<VenueSectionProps> = ({
               <>
                 {weddingConfig.venue.photo && (
                   <div className="aspect-[16/10] w-full overflow-hidden bg-white/30">
-                    <div
-                      className="h-full w-full"
-                      style={{
-                        opacity: photoVisible ? 1 : 0,
-                        transition: photoVisible ? 'opacity 2000ms ease-in-out' : 'none',
-                      }}
-                    >
+                    <PhotoFade visible={photoVisible}>
                       {!venueImgError ? (
                         <img
                           src={weddingConfig.venue.photo}
@@ -82,7 +76,7 @@ export const VenueSection: React.FC<VenueSectionProps> = ({
                           <MapPin className="h-8 w-8 text-[#3E5942]" aria-hidden="true" />
                         </div>
                       )}
-                    </div>
+                    </PhotoFade>
                   </div>
                 )}
 

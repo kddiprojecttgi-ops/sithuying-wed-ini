@@ -62,3 +62,18 @@ export const PhotoCardReveal: React.FC<PhotoCardRevealProps> = ({
     </div>
   );
 };
+
+export const PhotoFade: React.FC<{ visible: boolean; children: React.ReactNode }> = ({
+  visible,
+  children,
+}) => (
+  <div
+    className="h-full w-full"
+    style={{
+      opacity: visible ? 1 : 0,
+      transition: visible ? 'opacity 2000ms ease-in-out' : 'none',
+    }}
+  >
+    {children}
+  </div>
+);

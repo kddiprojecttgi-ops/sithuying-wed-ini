@@ -43,11 +43,9 @@ export const DetailsSection: React.FC<DetailsSectionProps> = ({ language }) => {
   const t = uiStrings[language];
 
   useEffect(() => {
-    const update = () => {
+    const timer = window.setInterval(() => {
       setCountdown(calculateTimeRemaining(weddingConfig.event.weddingDateISO));
-    };
-    update();
-    const timer = window.setInterval(update, 1000);
+    }, 1000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -112,88 +110,58 @@ export const DetailsSection: React.FC<DetailsSectionProps> = ({ language }) => {
 
           {/* Date, Day, Time Summary Strip */}
           <div className="mt-8 grid grid-cols-1 gap-6 text-center sm:grid-cols-3">
-            <div className="px-4 py-2">
-              <p
-                className={`text-[17px] font-medium text-[#7A5622] ${
-                  language === 'en' ? 'tracking-[0.16em] uppercase' : ''
-                }`}
-              >
-                {t.details.dateLabel}
-              </p>
-              <p className="mt-2 font-serif text-lg font-medium text-[#261814] sm:text-xl">
-                {weddingConfig.event.displayDate[language]}
-              </p>
-            </div>
-            <div className="border-y border-white/50 px-4 py-4 sm:border-x sm:border-y-0 sm:py-2">
-              <p
-                className={`text-[17px] font-medium text-[#7A5622] ${
-                  language === 'en' ? 'tracking-[0.16em] uppercase' : ''
-                }`}
-              >
-                {t.details.dayLabel}
-              </p>
-              <p className="mt-2 font-serif text-lg font-medium text-[#261814] sm:text-xl">
-                {weddingConfig.event.displayDay[language]}
-              </p>
-            </div>
-            <div className="px-4 py-2">
-              <p
-                className={`text-[17px] font-medium text-[#7A5622] ${
-                  language === 'en' ? 'tracking-[0.16em] uppercase' : ''
-                }`}
-              >
-                {t.details.timeLabel}
-              </p>
-              <p className="mt-2 font-serif text-lg font-medium text-[#261814] sm:text-xl">
-                {weddingConfig.event.displayTime[language]}
-              </p>
-            </div>
+            {[
+              { label: t.details.dateLabel, value: weddingConfig.event.displayDate[language] },
+              {
+                label: t.details.dayLabel,
+                value: weddingConfig.event.displayDay[language],
+                className: 'border-y border-white/50 px-4 py-4 sm:border-x sm:border-y-0 sm:py-2',
+              },
+              { label: t.details.timeLabel, value: weddingConfig.event.displayTime[language] },
+            ].map((item) => (
+              <div key={item.label} className={item.className ?? 'px-4 py-2'}>
+                <p
+                  className={`text-[17px] font-medium text-[#7A5622] ${
+                    language === 'en' ? 'tracking-[0.16em] uppercase' : ''
+                  }`}
+                >
+                  {item.label}
+                </p>
+                <p className="mt-2 font-serif text-lg font-medium text-[#261814] sm:text-xl">
+                  {item.value}
+                </p>
+              </div>
+            ))}
           </div>
         </motion.div>
 
         {/* Ceremony & Reception Schedule Glass Cards */}
         <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
-          <div className="glass-surface flex flex-col justify-between rounded-3xl p-7 sm:p-8">
-            <div>
-              <div className="flex items-center gap-2.5 text-[#7A5622]">
-                <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span
-                  className={`text-[17px] font-medium ${
-                    language === 'en' ? 'tracking-[0.15em] uppercase' : ''
-                  }`}
-                >
-                  {weddingConfig.event.ceremony.time[language]}
-                </span>
+          {[
+            { icon: Calendar, accent: 'text-[#7A5622]', data: weddingConfig.event.ceremony },
+            { icon: Clock, accent: 'text-[#3E5942]', data: weddingConfig.event.reception },
+          ].map(({ icon: Icon, accent, data }) => (
+            <div key={data.title.en} className="glass-surface flex flex-col justify-between rounded-3xl p-7 sm:p-8">
+              <div>
+                <div className={`flex items-center gap-2.5 ${accent}`}>
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span
+                    className={`text-[17px] font-medium ${
+                      language === 'en' ? 'tracking-[0.15em] uppercase' : ''
+                    }`}
+                  >
+                    {data.time[language]}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-serif text-2xl font-medium text-[#261814]">
+                  {data.title[language]}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#43322D]">
+                  {data.description[language]}
+                </p>
               </div>
-              <h3 className="mt-3 font-serif text-2xl font-medium text-[#261814]">
-                {weddingConfig.event.ceremony.title[language]}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#43322D]">
-                {weddingConfig.event.ceremony.description[language]}
-              </p>
             </div>
-          </div>
-
-          <div className="glass-surface flex flex-col justify-between rounded-3xl p-7 sm:p-8">
-            <div>
-              <div className="flex items-center gap-2.5 text-[#3E5942]">
-                <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span
-                  className={`text-[17px] font-medium ${
-                    language === 'en' ? 'tracking-[0.15em] uppercase' : ''
-                  }`}
-                >
-                  {weddingConfig.event.reception.time[language]}
-                </span>
-              </div>
-              <h3 className="mt-3 font-serif text-2xl font-medium text-[#261814]">
-                {weddingConfig.event.reception.title[language]}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#43322D]">
-                {weddingConfig.event.reception.description[language]}
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
 
         {/* Frosted Glass Countdown Timer */}
@@ -201,7 +169,7 @@ export const DetailsSection: React.FC<DetailsSectionProps> = ({ language }) => {
           {!countdown.completed ? (
             <>
               <p
-                className={`text-[17px] font-medium text-[#7A5622] ${
+                className={`font-serif text-[22px] sm:text-[26px] font-medium text-[#7A5622] ${
                   language === 'en' ? 'tracking-[0.2em] uppercase' : ''
                 }`}
               >
@@ -218,7 +186,7 @@ export const DetailsSection: React.FC<DetailsSectionProps> = ({ language }) => {
                     key={item.label}
                     className="glass-tile rounded-2xl px-4 py-5"
                   >
-                    <div className="font-serif text-4xl font-semibold text-[#261814] tabular-nums sm:text-5xl">
+                    <div className="font-clock text-[46px] leading-none font-normal text-[#261814] tabular-nums sm:text-[58px]">
                       {pad(item.value)}
                     </div>
                     <div

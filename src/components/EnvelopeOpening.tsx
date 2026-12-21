@@ -66,45 +66,30 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
   const shouldPlayClosing = startClosing && !prefersReducedMotion;
   const [phase, setPhase] = useState<EnvelopePhase>(shouldPlayClosing ? 'closing' : 'idle');
   const [flapOnTop, setFlapOnTop] = useState<boolean>(!shouldPlayClosing);
-  const timerRef = useRef<number | null>(null);
-  const flapTimerRef = useRef<number | null>(null);
-  const revealTimerRef = useRef<number | null>(null);
+  const timersRef = useRef<number[]>([]);
   const t = uiStrings[language];
 
   const isOpening = phase === 'opening';
   const isClosing = phase === 'closing';
 
   const clearTimers = () => {
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-    if (flapTimerRef.current !== null) {
-      window.clearTimeout(flapTimerRef.current);
-      flapTimerRef.current = null;
-    }
-    if (revealTimerRef.current !== null) {
-      window.clearTimeout(revealTimerRef.current);
-      revealTimerRef.current = null;
-    }
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  const schedule = (fn: () => void, ms: number) => {
+    timersRef.current.push(window.setTimeout(fn, ms));
   };
 
   useEffect(() => {
-    if (!shouldPlayClosing) return;
-    // Keep the open flap strictly behind the card until after the card tucks inside
-    // and the closing flap passes vertical (~90deg).
-    flapTimerRef.current = window.setTimeout(() => {
-      setFlapOnTop(true);
-    }, 2220);
-    timerRef.current = window.setTimeout(() => {
-      setPhase('idle');
-    }, 3200);
+    if (shouldPlayClosing) {
+      // Keep the open flap strictly behind the card until after the card tucks inside
+      // and the closing flap passes vertical (~90deg).
+      schedule(() => setFlapOnTop(true), 2220);
+      schedule(() => setPhase('idle'), 3200);
+    }
     return clearTimers;
   }, [shouldPlayClosing]);
-
-  useEffect(() => {
-    return clearTimers;
-  }, []);
 
   const handleOpen = () => {
     if (phase !== 'idle') return;
@@ -118,16 +103,10 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
 
     clearTimers();
     setPhase('opening');
-    flapTimerRef.current = window.setTimeout(() => {
-      setFlapOnTop(false);
-    }, 300);
+    schedule(() => setFlapOnTop(false), 300);
     // Start revealing HeroSection mid-crossfade for one unbroken blur+zoom transition
-    revealTimerRef.current = window.setTimeout(() => {
-      onRevealStart?.();
-    }, 2250);
-    timerRef.current = window.setTimeout(() => {
-      onOpenComplete();
-    }, 3450);
+    schedule(() => onRevealStart?.(), 2250);
+    schedule(onOpenComplete, 3450);
   };
 
   return (
@@ -297,11 +276,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
             <FloralDivider className="my-2.5 h-5 w-40" />
             <h1 className="font-serif text-xl sm:text-2xl font-medium text-[#261814] leading-snug">
               {weddingConfig.couple.groomName[language]}{' '}
-              <span
-                className={
-                  language === 'en' ? 'italic text-[#7A5622]' : 'text-[#7A5622]'
-                }
-              >
+              <span className={`text-[#7A5622] ${language === 'en' ? 'italic' : ''}`}>
                 {t.hero.and}
               </span>{' '}
               {weddingConfig.couple.brideName[language]}

@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, Expand, Heart, X } from 'lucide-react';
 import { weddingConfig, type Language } from '../weddingConfig';
 import { uiStrings } from '../strings';
 import { FloralDivider } from './BotanicalDecor';
-import { PhotoCardReveal } from './PhotoCardReveal';
+import { PhotoCardReveal, PhotoFade } from './PhotoCardReveal';
 
 interface StoryGallerySectionProps {
   language: Language;
@@ -61,7 +61,7 @@ export const StoryGallerySection: React.FC<StoryGallerySectionProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="glass-surface mx-auto max-w-3xl rounded-3xl px-6 py-9 text-center sm:px-10"
+          className="mx-auto max-w-3xl text-center"
         >
           <p
             className={`text-[17px] font-medium text-[#7A5622] ${
@@ -111,15 +111,7 @@ export const StoryGallerySection: React.FC<StoryGallerySectionProps> = ({
                     >
                       {(photoVisible) => (
                         <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white/30">
-                          <div
-                            className="h-full w-full"
-                            style={{
-                              opacity: photoVisible ? 1 : 0,
-                              transition: photoVisible
-                                ? 'opacity 2000ms ease-in-out'
-                                : 'none',
-                            }}
-                          >
+                          <PhotoFade visible={photoVisible}>
                             {!failedImages[milestone.id] ? (
                               <img
                                 src={milestone.image}
@@ -134,7 +126,7 @@ export const StoryGallerySection: React.FC<StoryGallerySectionProps> = ({
                                 <Heart className="h-8 w-8 text-[#7A5622]" aria-hidden="true" />
                               </div>
                             )}
-                          </div>
+                          </PhotoFade>
                         </div>
                       )}
                     </PhotoCardReveal>
@@ -174,7 +166,7 @@ export const StoryGallerySection: React.FC<StoryGallerySectionProps> = ({
 
         {/* Dedicated Photo Gallery inside Our Story Area */}
         <div id="gallery" className="mt-24 border-t border-white/45 pt-16 sm:pt-20">
-          <div className="glass-surface mx-auto max-w-2xl rounded-3xl px-6 py-8 text-center sm:px-10">
+          <div className="mx-auto max-w-2xl text-center">
             <h3 className="font-serif text-3xl font-medium text-[#261814] sm:text-4xl">
               {t.story.galleryTitle}
             </h3>
@@ -193,15 +185,7 @@ export const StoryGallerySection: React.FC<StoryGallerySectionProps> = ({
                     className="glass-image-frame group relative w-full overflow-hidden rounded-3xl p-2.5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_26px_54px_-18px_rgba(62,38,30,0.28)] focus-visible:ring-2 focus-visible:ring-[#7A5622] cursor-pointer"
                   >
                     <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white/30">
-                      <div
-                        className="h-full w-full"
-                        style={{
-                          opacity: photoVisible ? 1 : 0,
-                          transition: photoVisible
-                            ? 'opacity 2000ms ease-in-out'
-                            : 'none',
-                        }}
-                      >
+                      <PhotoFade visible={photoVisible}>
                         {!failedImages[photo.id] ? (
                           <img
                             src={photo.src}
@@ -216,7 +200,7 @@ export const StoryGallerySection: React.FC<StoryGallerySectionProps> = ({
                             <Heart className="h-7 w-7 text-[#7A5622]" aria-hidden="true" />
                           </div>
                         )}
-                      </div>
+                      </PhotoFade>
                     </div>
 
                     {/* Caption & Fullscreen Indicator */}

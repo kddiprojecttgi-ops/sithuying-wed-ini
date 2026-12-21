@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, Heart } from 'lucide-react';
 import { weddingConfig, type Language } from '../weddingConfig';
 import { uiStrings } from '../strings';
-import { FloralCornerTopLeft, FloralDivider } from './BotanicalDecor';
+import { FloralCornerTopLeft, FloralDivider, InitialsText } from './BotanicalDecor';
 
 interface HeroSectionProps {
   language: Language;
@@ -162,7 +162,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-white/40 to-[#E8C5C8]/40 p-6 text-center">
                     <Heart className="h-8 w-8 text-[#7A5622]" aria-hidden="true" />
                     <p className="mt-3 font-initials text-3xl text-[#261814]">
-                      {weddingConfig.couple.initials}
+                      <InitialsText initials={weddingConfig.couple.initials} />
                     </p>
                   </div>
                 )}

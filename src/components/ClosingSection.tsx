@@ -53,11 +53,7 @@ export const ClosingSection: React.FC<ClosingSectionProps> = ({
 
             <h2 className="mt-8 flex flex-col items-center justify-center gap-0.5 font-serif text-2xl font-medium leading-[1.45] text-[#261814] sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2.5 sm:text-3xl lg:text-[34px]">
               <span className="max-w-full break-words">{weddingConfig.couple.groomName[language]}</span>
-              <span
-                className={`text-lg sm:text-2xl lg:text-[26px] ${
-                  language === 'en' ? 'italic text-[#7A5622]' : 'text-[#7A5622]'
-                }`}
-              >
+              <span className={`text-lg text-[#7A5622] sm:text-2xl lg:text-[26px] ${language === 'en' ? 'italic' : ''}`}>
                 {t.hero.and}
               </span>
               <span className="max-w-full break-words">{weddingConfig.couple.brideName[language]}</span>

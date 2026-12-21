@@ -24,33 +24,38 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "InitialAmp";
+  src: url("./ini_2.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ClockFont";
+  src: url("./clock.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-serif: "TitleMM", "Cormorant Garamond", "Noto Sans Myanmar", "Padauk", Georgia, serif;
   --font-sans: "BodyMM", "Plus Jakarta Sans", "Noto Sans Myanmar", "Padauk", system-ui, -apple-system, sans-serif;
-  --font-myanmar: "BodyMM", "Noto Sans Myanmar", "Padauk", "Pyidaungsu", sans-serif;
   --font-initials: "InitialEN", "Cormorant Garamond", Georgia, serif;
+  --font-initials-amp: "InitialAmp", "InitialEN", "Cormorant Garamond", Georgia, serif;
+  --font-clock: "ClockFont", "TitleMM", "Cormorant Garamond", Georgia, serif;
 
-  --color-ivory: #FBF8F3;
-  --color-cream: #F4EFE6;
-  --color-paper: #FDFBF7;
-  --color-blush: #E8C5C8;
-  --color-rose-muted: #924C57;
-  --color-sage: #3E5942;
-  --color-sage-soft: #E8EDE6;
-  --color-gold: #B5945B;
-  --color-gold-deep: #7A5622;
   --color-ink: #261814;
-  --color-ink-muted: #4A3832;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: var(--font-sans);
-    background-color: #F2E7E1;
-    color: var(--color-ink);
   }
 
+  html,
   body {
     font-family: var(--font-sans);
     background-color: #F2E7E1;
@@ -177,28 +182,6 @@
       0 22px 50px -20px rgba(62, 40, 32, 0.22),
       inset 0 1px 0 rgba(255, 255, 255, 0.9),
       inset 0 -1px 0 rgba(255, 255, 255, 0.25);
-  }
-
-  /* Frosted form input */
-  .glass-input {
-    background: rgba(255, 253, 250, 0.55);
-    backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, 0.75);
-    box-shadow:
-      inset 0 1px 3px rgba(68, 44, 36, 0.06),
-      0 1px 0 rgba(255, 255, 255, 0.65);
-    color: #261814;
-    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-  }
-
-  .glass-input:focus {
-    background: rgba(255, 254, 252, 0.8);
-    border-color: rgba(122, 86, 34, 0.5);
-    box-shadow:
-      0 0 0 3px rgba(181, 148, 91, 0.2),
-      inset 0 1px 2px rgba(68, 44, 36, 0.04);
-    outline: none;
   }
 
   /* Primary smoked-espresso glass button */

@@ -74,6 +74,27 @@ export const FloralDivider: React.FC<FloralProps> = ({ className = '' }) => (
   </svg>
 );
 
+export const InitialsText: React.FC<{ initials: string }> = ({ initials }) => {
+  const parts = initials.split('&');
+  if (parts.length === 1) return <>{initials}</>;
+
+  return (
+    <>
+      {parts.map((part, index) => (
+        <React.Fragment key={index}>
+          {part}
+          {index < parts.length - 1 && (
+            <span className="font-initials-amp">&amp;</span>
+          )}
+        </React.Fragment>
+      ))}
+    </>
+  );
+};
+
+const WAX_HEART_PATH =
+  'M 50 22 C 42 5, 14 4, 6 26 C -1 47, 14 68, 50 96 C 86 68, 101 47, 94 26 C 86 4, 58 5, 50 22 Z';
+
 export const WaxSealEmblem: React.FC<{ initials: string; className?: string }> = ({
   initials,
   className = '',
@@ -115,21 +136,15 @@ export const WaxSealEmblem: React.FC<{ initials: string; className?: string }> =
       </defs>
 
       {/* Main Champagne Gold Wax Heart */}
-      <path
-        d="M 50 22 C 42 5, 14 4, 6 26 C -1 47, 14 68, 50 96 C 86 68, 101 47, 94 26 C 86 4, 58 5, 50 22 Z"
-        fill="url(#gold-wax-heart-grad)"
-      />
+      <path d={WAX_HEART_PATH} fill="url(#gold-wax-heart-grad)" />
 
       {/* Subtle Wax Edge Depth */}
-      <path
-        d="M 50 22 C 42 5, 14 4, 6 26 C -1 47, 14 68, 50 96 C 86 68, 101 47, 94 26 C 86 4, 58 5, 50 22 Z"
-        fill="url(#gold-wax-heart-inset)"
-      />
+      <path d={WAX_HEART_PATH} fill="url(#gold-wax-heart-inset)" />
 
       {/* Outer Wax Ridge */}
       <g transform="translate(50 50) scale(0.88) translate(-50 -50)">
         <path
-          d="M 50 22 C 42 5, 14 4, 6 26 C -1 47, 14 68, 50 96 C 86 68, 101 47, 94 26 C 86 4, 58 5, 50 22 Z"
+          d={WAX_HEART_PATH}
           stroke="#FBF8F3"
           strokeOpacity="0.48"
           strokeWidth="1.3"
@@ -139,7 +154,7 @@ export const WaxSealEmblem: React.FC<{ initials: string; className?: string }> =
       {/* Inner Wax Ridge */}
       <g transform="translate(50 50) scale(0.78) translate(-50 -50)">
         <path
-          d="M 50 22 C 42 5, 14 4, 6 26 C -1 47, 14 68, 50 96 C 86 68, 101 47, 94 26 C 86 4, 58 5, 50 22 Z"
+          d={WAX_HEART_PATH}
           stroke="#6E5222"
           strokeOpacity="0.28"
           strokeWidth="1.2"
@@ -153,7 +168,7 @@ export const WaxSealEmblem: React.FC<{ initials: string; className?: string }> =
         textShadow: '0 1px 0 rgba(255, 250, 235, 0.45)',
       }}
     >
-      {initials}
+      <InitialsText initials={initials} />
     </span>
   </div>
 );
